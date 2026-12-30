@@ -277,13 +277,15 @@ async function laden(still){
   $('s-verbinden').hidden=true;$('leiste').hidden=false;if(!still)gehe();
   try{
     const s=await datei('START','text');
-    if(s==null){lager.setz('schluessel',null);schl=null;return verbinden('Mit diesem Zugang ist das Projekt nicht lesbar. Wähle beim Anlegen „Only select repositories“ und dort ki-musterdepot.')}
+    if(s==null){schl=null;return verbinden('Mit diesem Zugang ist das Projekt nicht lesbar. Wähle beim Anlegen „Only select repositories“ und dort ki-musterdepot.')}
     START=s.trim().slice(0,10);
     const[d,l]=await Promise.all([datei('stand/dashboard.json'),hole('/actions/runs?per_page=12').then(x=>x.workflow_runs).catch(()=>null)]);LAEUFE=l;offline=false;
     const e=d||{...(await datei('generalprobe/dashboard.json')||{stand:START,depots:[],entscheidungen:[]}),probe:true};
-    lager.setz('schluessel',schl);lager.setz('daten',JSON.stringify({e,START}));FRISCH=Date.now();zeigen(e,still)
+    if(lager.lies('schluessel')!=schl){lager.setz('schluessel',schl);navigator.storage?.persist?.().catch(()=>{})}
+    lager.setz('daten',JSON.stringify({e,START}));FRISCH=Date.now();zeigen(e,still)
   }catch(f){
-    if(f.status==401){lager.setz('schluessel',null);schl=null;return verbinden('Der Zugang ist abgelaufen oder falsch. Hole dir einen neuen.')}
+    if(f.status==401){schl=null; // bleibt gespeichert: Nach einer Störung bei GitHub klappt der nächste Start wieder
+      return verbinden('Der Zugang ist abgelaufen oder falsch. Hole dir einen neuen.')}
     let a=null;try{a=JSON.parse(lager.lies('daten'))}catch{}
     if(a?.e){offline=true;START=a.START;zeigen(a.e,still)}else if(!still)$('satz').textContent=f.status==403?'GitHub lässt gerade keine weiteren Abfragen zu. Versuche es in einer Stunde noch einmal.':'Keine Verbindung zu GitHub. Prüfe dein Internet und öffne die App neu.'}}
 $('v_form').addEventListener('submit',e=>{e.preventDefault();schl=$('v_schl').value.trim();$('v_schl').value='';if(schl){$('v_meld').textContent='Einen Moment.';laden()}});
@@ -313,7 +315,7 @@ $('hg').addEventListener('click',()=>{const o=$('s-depot').classList.toggle('off
 $('c_wahl').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D){raum=+b.dataset.t;punkt=null;depot()}});
 let breite=0;new ResizeObserver(()=>{const w=$('verlauf').clientWidth;if(D&&w&&w!=breite){breite=w;hauptchart();kleine()}}).observe($('verlauf'));
 // Neue Fassung der App: lädt sich von selbst neu, aber nicht mitten im Verbinden und je Fassung höchstens alle zehn Minuten
-const neuer=async()=>{if(document.hidden||strom||!$('t_code').hidden||$('v_schl').value)return;try{const v=(await(await fetch('fassung.txt',{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v=='f9dd5f3ac5')return;const[a,z]=(lager.lies('neu')||'').split(' ');if(a==v&&Date.now()-z<6e5)return;lager.setz('neu',v+' '+Date.now());location.reload()}catch{}};
+const neuer=async()=>{if(document.hidden||strom||!$('t_code').hidden||$('v_schl').value)return;try{const v=(await(await fetch('fassung.txt',{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v=='c04e863360')return;const[a,z]=(lager.lies('neu')||'').split(' ');if(a==v&&Date.now()-z<6e5)return;lager.setz('neu',v+' '+Date.now());location.reload()}catch{}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;neuer();if(schl&&Date.now()-FRISCH>6e4)laden(true)});
 setInterval(()=>{neuer();if(!document.hidden&&schl)laden(true)},3e5);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

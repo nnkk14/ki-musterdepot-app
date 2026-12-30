@@ -312,8 +312,10 @@ $('verlauf').addEventListener('pointermove',fahr);$('verlauf').addEventListener(
 $('hg').addEventListener('click',()=>{const o=$('s-depot').classList.toggle('offen');$('hg').setAttribute('aria-expanded',o);$('hg').textContent=o?'Hintergrund ausblenden':'Hintergrund anzeigen';if(D)depot()});
 $('c_wahl').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D){raum=+b.dataset.t;punkt=null;depot()}});
 let breite=0;new ResizeObserver(()=>{const w=$('verlauf').clientWidth;if(D&&w&&w!=breite){breite=w;hauptchart();kleine()}}).observe($('verlauf'));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&schl&&Date.now()-FRISCH>6e4)laden(true)});
-setInterval(()=>{if(!document.hidden&&schl)laden(true)},3e5);
+// Neue Fassung der App: lädt sich von selbst neu, aber nicht mitten im Verbinden und je Fassung höchstens alle zehn Minuten
+const neuer=async()=>{if(document.hidden||strom||!$('t_code').hidden||$('v_schl').value)return;try{const v=(await(await fetch('fassung.txt',{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v=='f9dd5f3ac5')return;const[a,z]=(lager.lies('neu')||'').split(' ');if(a==v&&Date.now()-z<6e5)return;lager.setz('neu',v+' '+Date.now());location.reload()}catch{}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;neuer();if(schl&&Date.now()-FRISCH>6e4)laden(true)});
+setInterval(()=>{neuer();if(!document.hidden&&schl)laden(true)},3e5);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 laden();
 }

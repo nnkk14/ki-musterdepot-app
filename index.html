@@ -134,7 +134,7 @@ details summary::before{content:"";width:8px;height:8px;border:solid currentColo
   <div class="karte" id="t_mehr" style="padding-block:6px"><details><summary>Mehr Zahlen</summary><div class="zahlen" id="t_zahlen" style="margin-top:8px"></div></details></div>
   <div class="karte"><h2>Läuft alles?</h2><p id="t_lauf"></p><p class="leise" id="t_geld" style="margin-top:6px"></p><details><summary>Letzte Läufe</summary><ul class="laeufe" id="t_laeufe"></ul></details></div>
   <div class="karte"><h2>Dieses Gerät</h2><p class="leise">So verbindest du ein weiteres Gerät: Öffne dort die App und scanne den QR-Code. Er enthält deinen Lesezugang, zeige ihn sonst niemandem.</p><div class="knoepfe" style="margin-top:14px"><button type="button" class="knopf" id="t_qr">QR-Code zeigen</button><button type="button" class="knopf leer" id="t_kopie">Zugang kopieren</button><button type="button" class="knopf leer" id="t_trennen">Abmelden</button></div><canvas id="t_code" hidden role="img" aria-label="QR-Code mit deinem Zugang"></canvas><p id="t_meld" class="klein" role="status" style="margin-top:10px"></p></div>
-  <p class="leise klein">Reine Simulation ohne Broker, keine Anlageberatung. Kurse aus New York in Euro, ohne Dividenden und Steuern auf beiden Seiten. Je Order wird 1 € abgezogen.</p>
+  <p class="leise klein">Reine Simulation ohne Broker, keine Anlageberatung. Kurse aus New York in Euro, mit Dividenden und ohne Steuern auf beiden Seiten. Je Order wird 1 € abgezogen.</p>
 </section>
 </main>
 </div>
@@ -318,7 +318,7 @@ $('hg').addEventListener('click',()=>{const o=$('s-depot').classList.toggle('off
 $('c_wahl').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D){raum=+b.dataset.t;punkt=null;depot()}});
 let breite=0;new ResizeObserver(()=>{const w=$('verlauf').clientWidth;if(D&&w&&w!=breite){breite=w;hauptchart();kleine()}}).observe($('verlauf'));
 // Neue Fassung der App: lädt sich von selbst neu, aber nicht mitten im Verbinden und je Fassung höchstens alle zehn Minuten
-const neuer=async()=>{if(document.hidden||strom||!$('t_code').hidden||$('v_schl').value)return;try{const v=(await(await fetch('fassung.txt',{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v=='4d5c454c87')return;const[a,z]=(lager.lies('neu')||'').split(' ');if(a==v&&Date.now()-z<6e5)return;lager.setz('neu',v+' '+Date.now());location.reload()}catch{}};
+const neuer=async()=>{if(document.hidden||strom||!$('t_code').hidden||$('v_schl').value)return;try{const v=(await(await fetch('fassung.txt',{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v=='615fd48709')return;const[a,z]=(lager.lies('neu')||'').split(' ');if(a==v&&Date.now()-z<6e5)return;lager.setz('neu',v+' '+Date.now());location.reload()}catch{}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;neuer();if(schl&&Date.now()-FRISCH>6e4)laden(true)});
 setInterval(()=>{neuer();if(!document.hidden&&schl)laden(true)},3e5);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

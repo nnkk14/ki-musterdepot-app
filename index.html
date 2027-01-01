@@ -2,105 +2,139 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>KI-Musterdepot</title>
+<title>KI gegen Markt</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111722" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="KI-Depot">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline' 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="symbol-192.png">
 <link rel="apple-touch-icon" href="symbol-180.png">
+<link rel="preload" href="schrift/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(schrift/barlow-400.woff2)}@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(schrift/barlow-600.woff2)}@font-face{font-family:"Barlow";font-weight:800;font-display:swap;src:url(schrift/barlow-800.woff2)}@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(schrift/condensed-600.woff2)}@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(schrift/condensed-700.woff2)}@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(schrift/condensed-800.woff2)}
-/* Werte aus dem Gestaltungssystem „Mein Training“, Fassung eckig */
-:root{--flaeche:#16171A;--flaeche-2:#1C1D20;--spur:#3A3C42;--linie:#4A4C53;--trenner:#26272B;--text:#fff;--leise:#A1A1A6;--akzent:#FFD60A;--gut:#3DDC84;--mittel:#FF9F43;--schlecht:#FF5A4E;--innen:18px;--ecke:4px;--titel:"Barlow Condensed",Barlow,system-ui,sans-serif;--ein:cubic-bezier(.2,.8,.2,1)}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(schrift/archivo.woff2) format("woff2")}
+/* Zwei Farben tragen die ganze App: Blau ist die KI, Orange der Markt. Grün und Rot nur für Gewinn und Verlust */
+:root{--grund:#fff;--text:#10141C;--leise:#5A6577;--linie:#E1E6EE;--spur:#ECEFF5;--ki:#2A5BF6;--markt:#EE6C1F;--markt-t:#B4470A;--ki-t:#2A5BF6;--gut:#0A7D33;--schlecht:#C7302B;--warn:#8F5200;--auf:#fff;--rand:20px}
+@media(prefers-color-scheme:dark){:root{--grund:#111722;--text:#F1F4F9;--leise:#9AA6B9;--linie:#273143;--spur:#1E2737;--ki:#6B8CFF;--markt:#E8702A;--markt-t:#F28A4E;--ki-t:#8AA4FF;--gut:#4FD08A;--schlecht:#FF8078;--warn:#F2B04A;--auf:#0B1020}}
 *{box-sizing:border-box;min-width:0}
-html{color-scheme:dark}
-body{margin:0;background:#000;color:var(--text);font:17px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
-h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
-h1{font:800 clamp(34px,9vw,48px)/1 var(--titel);text-wrap:balance}
-h2{font:700 21px/1.2 var(--titel);margin-bottom:14px}
-h3{font-size:19px;font-weight:600;line-height:1.25}
-button,summary{font:inherit;color:inherit;cursor:pointer}
-button{background:none;border:0;padding:0;text-align:start}
-button:active{transform:scale(.98)}:focus-visible{outline:2px solid var(--akzent);outline-offset:3px;border-radius:var(--ecke)}
+html{color-scheme:light dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grund);color:var(--text);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,dt{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(28px,7.4vw,40px);font-weight:640;font-stretch:108%;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:17px;font-weight:620;line-height:1.3;display:flex;align-items:center;gap:8px}
+h3{font-size:16px;font-weight:600;line-height:1.35}
+b{font-weight:620}
+button,summary{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0;text-align:start}
+:focus-visible{outline:2px solid var(--ki);outline-offset:2px;border-radius:4px}
 [hidden]{display:none!important}
-.leise{color:var(--leise)}.klein{font-size:15px;line-height:1.4}
-#seite{max-width:1160px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(104px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-#kopf{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:36px;margin-bottom:20px;font-size:15px;color:var(--leise)}
-main>section{display:grid;gap:14px}
-.karte{background:var(--flaeche);border-radius:var(--ecke);padding:18px var(--innen)}
-.punkt::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--f,var(--spur));margin-inline-end:8px}
-.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:var(--ecke);background:var(--akzent);color:#000;font-weight:600;text-decoration:none}
-.knopf.leer{background:none;color:var(--text);border:1px solid var(--linie)}
-#leiste{position:fixed;z-index:5;inset:auto 0 0;background:var(--flaeche);border-top:1px solid var(--linie);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
-#leiste a{display:grid;justify-items:center;gap:3px;padding:10px 2px 9px;color:var(--leise);text-decoration:none;font-size:14px}
-#leiste svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#leiste a[aria-current]{color:var(--akzent)}
-@media(min-width:760px){#leiste{inset:0 0 auto;border:0;background:#000;display:flex;justify-content:center;gap:6px;padding:12px 0}#leiste a{display:flex;align-items:center;gap:9px;padding:10px 18px;font-size:16px;font-weight:600;border-radius:var(--ecke)}#leiste a[aria-current]{background:var(--flaeche)}#seite{padding-top:88px;padding-bottom:60px}}
-/* Depot */
-#wert{font:800 clamp(60px,19vw,92px)/.95 var(--titel);letter-spacing:-.01em}
-#satz{font-size:19px;line-height:1.4;margin-top:8px}
-#satz b{font-weight:600}
-.gitter>*{grid-column:1/-1}#hg{justify-self:stretch}@media(max-width:919px){#s-depot:not(.offen)>.b6{display:none}}@media(min-width:920px){#hg{display:none}}
-@media(min-width:920px){main>section.gitter{grid-template-columns:repeat(12,minmax(0,1fr))}.gitter>.b8{grid-column:span 8}.gitter>.b4{grid-column:span 4}.gitter>.b6{grid-column:span 6}.gitter>.held{grid-column:span 5;align-self:center}.gitter>.kacheln{grid-column:span 7}main>section:not(.gitter){max-width:720px;width:100%;margin-inline:auto}}
-.kacheln{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kacheln div{background:var(--flaeche);border-radius:var(--ecke);padding:13px 15px}.kacheln span{display:block;color:var(--leise);font-size:15px;line-height:1.3}.kacheln b{display:block;font:800 30px/1.1 var(--titel);margin-top:4px}
-.kopfzeile{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;margin-bottom:10px}.kopfzeile h2{margin:0}
-.wahl{display:flex;gap:4px}.wahl button{min-height:44px;padding:0 12px;border-radius:var(--ecke);color:var(--leise);font-size:15px}.wahl button[aria-pressed=true]{background:var(--spur);color:var(--text)}
-.legende{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:16px}.legende li{display:flex;align-items:center;gap:8px}.legende i{width:16px;height:4px;border-radius:2px;background:var(--f)}.legende b{font-weight:800}
-.aufteilung{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}.aufteilung svg{width:150px;height:150px}.aufteilung ul{display:grid;gap:12px}.aufteilung li{border-inline-start:4px solid var(--f);padding-inline-start:10px;line-height:1.3}.aufteilung li b{display:block;font-weight:600}
-@media(min-width:920px){.aufteilung{grid-template-columns:1fr;justify-items:center}.aufteilung svg{width:190px;height:190px}.aufteilung ul{width:100%}}
-.positionen{display:grid;gap:14px}@media(min-width:920px){.positionen{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}.positionen>:last-child:nth-child(2n+3){grid-column:1/-1}}
-.pchart{display:block;width:100%;height:130px;margin-top:12px;overflow:visible}.pchart text{font:13px Barlow,sans-serif;fill:var(--leise);paint-order:stroke;stroke:var(--flaeche);stroke-width:4px;stroke-linejoin:round}
-.balkenliste{display:grid;gap:11px;margin-top:12px}.balkenliste li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.balkenliste b{font-weight:600}.balkenliste .bahn{grid-column:1/-1;height:8px;border-radius:2px;background:var(--flaeche-2);position:relative}.balkenliste .bahn i{position:absolute;inset-block:0;left:var(--l,0);width:var(--w);background:var(--f);border-radius:2px}
-.balkenliste.mitte li{grid-template-columns:minmax(118px,1.1fr) minmax(40px,1fr) 4em;align-items:center}.balkenliste.mitte .bahn{grid-column:auto;background:linear-gradient(var(--linie),var(--linie)) 50% 0/2px 100% no-repeat;height:14px}.balkenliste.mitte li>:last-child{text-align:end}
-.hoch{display:flex;flex-direction:column}.hist{display:flex;align-items:stretch;gap:4px;flex:1;min-height:210px;margin-top:16px}.hist div{flex:1;display:grid;grid-template-rows:minmax(0,1fr) auto auto;text-align:center;font-size:13px;color:var(--leise)}.hist i{align-self:end;height:var(--h);min-height:2px;border-radius:2px 2px 0 0;background:var(--f)}
-.maerkte{display:grid;gap:4px}.maerkte li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 4.6em;gap:14px;align-items:center;min-height:46px;border-top:1px solid var(--trenner)}.maerkte li:first-child{border:0}.maerkte svg{display:block;width:100%;height:34px;overflow:visible}.maerkte li>:last-child{text-align:end;font-weight:600}
-#verlauf{display:block;width:100%;height:clamp(210px,28vw,300px);overflow:visible;touch-action:pan-y;margin-top:12px}
-#verlauf text{font:14px Barlow,sans-serif;fill:var(--leise);paint-order:stroke;stroke:var(--flaeche);stroke-width:4px;stroke-linejoin:round}
-#ablesen:not(:empty){margin-top:10px}
-
-.position header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline}
-.position header>:nth-child(2n){text-align:end}.position header b{font-size:19px;font-weight:800}
-.position p{margin-top:9px}
-details summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;color:var(--leise)}details summary::-webkit-details-marker{display:none}
-details summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}details[open]>summary::before{transform:rotate(45deg)}
-/* Verlauf */
-.tagebuch{position:relative;display:grid;gap:14px}
-.eintrag .zeile{display:flex;justify-content:space-between;gap:14px;color:var(--leise);font-size:15px;margin-bottom:6px}
-.eintrag h3{margin-bottom:6px}
-.handel{display:grid;gap:12px;margin:10px 0 6px}.eintrag.still{padding-block:4px}.still summary span:last-child{margin-inline-start:auto}.still summary span:first-of-type{color:var(--text)}.eintrag details p{margin-bottom:8px}
-.handel li{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:2px 12px}
-.handel li>span:first-child{color:var(--leise)}.handel b{font-weight:600}.handel p{grid-column:2/-1}
+.leise{color:var(--leise)}.klein{font-size:14px;line-height:1.45}.gut{color:var(--gut)}.schlecht{color:var(--schlecht)}
+.zahl{font-variant-numeric:tabular-nums;white-space:nowrap}
+#seite{max-width:1360px;margin:0 auto;padding:0 max(var(--rand),env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(var(--rand),env(safe-area-inset-left))}
+#kopf{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;padding-top:env(safe-area-inset-top);font-size:14px;color:var(--leise)}
+#kopf b{color:var(--text);font-size:15px;white-space:nowrap}#k_rechts{text-align:end}
+#warnung{border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:10px 14px;margin:4px 0 14px;font-size:15px}
+/* Bereiche: nur feine Linien, keine Kästen */
+.raster{display:grid;gap:0}
+.feld{border-top:1px solid var(--linie);padding:18px 0 26px}
+.feld>h2+*,.feld>h2~[hidden]+*,.feld>h2+.erkl+*{margin-top:14px}
+.i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--leise);color:var(--leise);font-size:12px;font-weight:600;position:relative}
+.i::after{content:"";position:absolute;inset:-12px}.i[aria-expanded=true]{background:var(--text);border-color:var(--text);color:var(--grund)}
+.erkl{color:var(--leise);font-size:15px;max-width:62ch}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--ki);color:var(--auf);font-weight:600;text-decoration:none}
+.knopf.leer{background:none;color:var(--text);box-shadow:inset 0 0 0 1px var(--linie)}
+.wahl{display:flex;gap:2px}.wahl button{min-height:40px;padding:0 12px;border-radius:8px;color:var(--leise);font-size:15px;white-space:nowrap}.wahl button[aria-pressed=true]{background:var(--spur);color:var(--text);font-weight:600}
+.punkt::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--f,var(--leise));margin-inline-end:8px}
+.wahl #c_regel{box-shadow:inset 0 0 0 1px var(--linie);margin-inline-start:12px}#c_regel::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--leise);margin-inline-end:8px;vertical-align:middle}
+#tipp{position:fixed;z-index:9;top:0;left:0;pointer-events:none;background:var(--text);color:var(--grund);font-size:14px;line-height:1.35;padding:6px 10px;border-radius:6px;max-width:min(280px,calc(100vw - 16px));width:max-content}
+.schalter{display:flex;justify-content:space-between;flex:1 1 auto}
+/* Leiste */
+#leiste{position:fixed;z-index:5;inset:auto 0 0;background:var(--grund);border-top:1px solid var(--linie);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+#leiste a{display:grid;justify-items:center;gap:3px;padding:9px 2px 8px;color:var(--leise);text-decoration:none;font-size:13px}
+#leiste svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#leiste a[aria-current]{color:var(--text);font-weight:620}
+/* Duell */
+.stand{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding-top:6px}
+.stand>div>span{display:block;color:var(--leise);font-size:15px}
+.wer{display:flex!important;align-items:center;gap:8px;color:var(--text)!important;font-weight:600}.wer::before{content:"";width:14px;height:4px;border-radius:2px;background:var(--f)}
+.gross{display:block;font-size:clamp(36px,11.2vw,76px);font-weight:640;font-stretch:104%;letter-spacing:-.035em;line-height:1.08;white-space:nowrap;margin:2px 0 1px -.03em}
+.zurueck .gross{color:var(--leise)}
+#d_stand{grid-column:1/-1;margin-top:12px;font-size:17px}
+#d_stand b{color:var(--f)}
+.zeile{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;margin:12px 0 2px}
+#d_tag{font-size:14px;color:var(--leise);font-variant-numeric:tabular-nums}
+svg.c{display:block;width:100%;overflow:visible}
+svg.c text{font:13px Archivo,sans-serif;fill:var(--leise);font-variant-numeric:tabular-nums}
+svg.c text.r{paint-order:stroke;stroke:var(--grund);stroke-width:4px;stroke-linejoin:round}
+.netz{stroke:var(--linie);stroke-width:1}.null{stroke:var(--leise);stroke-width:1;opacity:.55}
+#haupt{height:clamp(250px,38vw,400px);margin:6px 0 20px;touch-action:pan-y;cursor:crosshair}#c_text{margin:-8px 0 18px}
+.mittel{height:190px;touch-action:pan-y}
+/* Kennzahlen */
+.werte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--linie)}
+.werte>div{padding:13px 0 12px;border-bottom:1px solid var(--linie)}.werte>div:nth-child(even){padding-inline-start:18px;border-inline-start:1px solid var(--linie)}
+.werte dt{font-size:14px;color:var(--leise)}.werte dd{font-size:23px;font-weight:620;letter-spacing:-.015em;line-height:1.25}.werte dd+dd{font-size:14px;font-weight:400;letter-spacing:0;color:var(--leise)}
+.werte+.feld,.werte+.raster>.feld:first-child{border-top:0}
+/* Positionen */
+.pos{border-top:1px solid var(--linie)}.pos:first-child{border:0}
+.pos>summary{display:grid;grid-template-columns:minmax(0,1fr) 76px auto;gap:0 14px;align-items:center;min-height:64px;padding:8px 0}
+.pos>summary b{display:block;line-height:1.3;overflow-wrap:anywhere}.pos>summary small{font-size:14px;color:var(--leise)}.pos>summary>:last-child{text-align:end;min-width:78px}
+.pos>summary small.gut{color:var(--gut)}.pos>summary small.schlecht{color:var(--schlecht)}
+.pos .fein{height:30px}.pos .gr{height:210px;margin-top:6px}
+.innen{padding:2px 0 18px;display:grid;gap:12px}
+.innen dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15px}.innen dt{color:var(--leise)}
+details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
+details.mehr>summary{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--leise)}
+details.mehr>summary::after,.auf::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none}details.mehr[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+/* Balken */
+.balken{display:grid;gap:10px}.balken li,.balken summary{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(56px,1fr) 5.2em;gap:0 12px;align-items:center;min-height:26px;font-size:15px}
+.balken li:has(details){display:block;min-height:0}.balken .zahl{text-align:end;font-weight:600}
+.bahn{position:relative;height:14px}.bahn.null0{background:linear-gradient(var(--leise),var(--leise)) var(--n,50%) 0/1px 100% no-repeat}
+.bahn i{position:absolute;inset-block:0;left:var(--l,0);width:max(2px,var(--w));background:var(--f);border-radius:var(--r,0 3px 3px 0)}
+/* Listen */
+.tab li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 5em;gap:14px;align-items:center;min-height:48px;border-top:1px solid var(--linie)}.tab li:first-child{border:0}.tab svg{height:32px}.tab .zahl{text-align:end;font-weight:600}
+.ent{border-top:1px solid var(--linie)}.ent:first-child{border:0}
+.ent>summary{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:0 12px;align-items:baseline;padding:13px 0}.ent>summary>:first-child{color:var(--leise);font-size:15px}.ent>summary>:last-child{text-align:end}
+.ent.ruhig>summary{color:var(--leise)}.pfeil{color:var(--leise);padding:0 4px}
+.orders{display:grid;gap:6px;font-size:15px}.orders li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px}.orders li>:first-child{color:var(--leise)}
+.tage{display:flex;flex-wrap:wrap;gap:6px}#h_tage{min-height:30px}.tage button{width:30px;height:30px;border-radius:5px;background:var(--spur);font-size:13px;text-align:center;color:var(--leise);font-variant-numeric:tabular-nums}.tage button.tat{background:var(--ki);color:var(--auf);font-weight:600}.tage button[aria-pressed=true]{box-shadow:0 0 0 2px var(--grund),0 0 0 4px var(--text)}
+.meter{height:8px;border-radius:4px;background:var(--spur);position:relative}.meter i{position:absolute;inset:0 auto 0 0;width:var(--w,0);background:var(--f,var(--ki));border-radius:4px}
+.monat{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 10px;align-items:start;margin-top:10px}.monat>span{line-height:30px;font-size:15px;color:var(--leise)}#h_tag{margin-top:16px}
 /* Test */
-.fort{height:12px;border-radius:2px;background:var(--spur);overflow:hidden;margin:16px 0 8px}.fort i{display:block;height:100%;width:var(--w,0);background:var(--akzent)}
-.pruef li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 12px;border-top:1px solid var(--trenner);padding:13px 0}
-.pruef li:first-child{border:0;padding-top:0}.pruef li:last-child{padding-bottom:0}
-.pruef svg{width:24px;height:24px;margin-top:1px}.pruef b{font-weight:600}
-.zahlen{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 20px}
-.zahlen>*{padding:10px 0;border-top:1px solid var(--trenner)}.zahlen>:nth-child(-n+3){border:0;color:var(--leise);font-size:15px;padding-top:0}.zahlen>:nth-child(3n+2),.zahlen>:nth-child(3n){text-align:end}.zahlen>:nth-child(3n+2){font-weight:600}
-#wochen{display:flex;align-items:stretch;gap:4px;height:120px;margin-top:16px;position:relative}
-#wochen::after{content:"";position:absolute;inset:50% 0 auto;height:2px;margin-top:-1px;background:var(--linie)}
-#wochen div{flex:1;max-width:40px;position:relative}#wochen i{position:absolute;left:0;right:0;border-radius:2px;background:var(--spur)}#wochen i.gut{background:var(--akzent)}
-.laeufe li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:9px 0;border-top:1px solid var(--trenner)}.laeufe li:first-child{border:0}
+.wochen{position:relative;padding-bottom:24px;margin-top:20px}.wochen span{position:absolute;top:14px;font-size:13px;color:var(--leise);transform:translateX(-50%);white-space:nowrap}.wochen span:last-child{transform:translateX(-100%)}
+.prf{border-top:1px solid var(--linie)}.prf:first-child{border:0}.prf>summary{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:54px}.prf svg{width:22px;height:22px;display:block}.prf p{padding:0 0 14px 36px;color:var(--leise);font-size:15px}
+.laeufe li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:9px 0;border-top:1px solid var(--linie)}.laeufe li:first-child{border:0}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px}
 /* Verbinden */
-.knoepfe{display:flex;flex-wrap:wrap;gap:10px}.nurleser{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label.knopf{position:relative;cursor:pointer}label.knopf:focus-within{outline:2px solid var(--akzent);outline-offset:2px}#q_video{width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:var(--ecke);margin-top:14px;background:#000}#t_code{width:min(100%,300px);height:auto;margin-top:16px;border-radius:var(--ecke);image-rendering:pixelated}
+.karte{border-top:1px solid var(--linie);padding:20px 0 28px}
+.nurleser{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label.knopf{position:relative;cursor:pointer}label.knopf:focus-within{outline:2px solid var(--ki);outline-offset:2px}#q_video{width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:8px;margin-top:14px;background:#000}#t_code{width:min(100%,300px);height:auto;margin-top:16px;border-radius:8px;image-rendering:pixelated}
 .schritte{display:grid;gap:26px}.schritte li{display:grid;gap:8px;justify-items:start}
-#v_schl{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--linie);border-radius:var(--ecke);background:var(--flaeche-2);color:var(--text);font:17px Barlow,sans-serif}
-#v_form{display:grid;gap:10px;justify-items:start;width:100%}#v_meld{color:var(--mittel)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#v_schl{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--leise);border-radius:8px;background:var(--grund);color:var(--text);font:16px Archivo,sans-serif}
+#v_form{display:grid;gap:10px;justify-items:start;width:100%}#v_meld{color:var(--warn)}#s-verbinden{max-width:640px;margin:20px auto 0;display:grid;gap:26px}
+@media(max-width:600px){.schalter{flex-basis:100%;margin-inline:-12px}}
+@media(min-width:601px){.schalter{flex:none;gap:2px}}
+@media(min-width:960px){
+  :root{--rand:32px}#seite{padding-bottom:60px}
+  #kopf{min-height:64px;position:sticky;top:0;z-index:4;background:var(--grund)}#leiste{inset:0 auto auto 50%;transform:translateX(-50%);border:0;background:none;display:flex;gap:2px;height:64px;align-items:center;padding:0}
+  #leiste a{padding:9px 16px;border-radius:8px;font-size:16px}#leiste svg{display:none}#leiste a[aria-current]{background:var(--spur)}
+  #s-depot{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0 44px}#s-depot>.breit{grid-column:1/-1}#d_pos{grid-column:2;grid-row:1}#d_pos .feld{border:0;padding-top:6px}
+  .stand{grid-template-columns:auto auto 1fr;gap:0 56px;align-items:end}#d_stand{grid-column:3;margin:0 0 6px;text-align:end;font-size:19px}
+  .werte{grid-template-columns:repeat(4,minmax(0,1fr))}.werte>div,.werte>div:nth-child(even){padding-inline:18px;border-inline-start:1px solid var(--linie)}.werte>div:nth-child(4n+1){padding-inline-start:0;border-inline-start:0}
+  .raster.drei{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px}.raster.zwei{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}.raster .ganz{grid-column:1/-1}.raster.drei>.feld,.werte+.raster.zwei>.feld:nth-child(2){border-top:0}
+  .mittel{height:220px}.schmal{max-width:760px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="seite">
-<header id="kopf"><span id="k_links">KI-Musterdepot</span><span id="k_rechts">Simulation</span></header>
+<header id="kopf"><b>KI gegen Markt</b><span id="k_rechts">Simulation</span></header>
 <main>
+<p id="warnung" role="alert" hidden></p>
 <section id="s-verbinden" hidden>
   <div><h1>App verbinden</h1><p class="leise" style="margin-top:8px">Einmal je Gerät. Die App darf dann nur lesen, und nur dieses eine Projekt.</p><p id="v_meld" role="status" style="margin-top:8px"></p></div>
   <div class="karte"><h2>Schon auf einem anderen Gerät verbunden?</h2><p class="leise" style="margin:8px 0 14px">Öffne die App dort, tippe unter „Test“ auf „QR-Code zeigen“ und scanne ihn hier.</p>
@@ -111,176 +145,225 @@ details summary::before{content:"";width:8px;height:8px;border:solid currentColo
     <li><h3>2. Hier einfügen</h3><form id="v_form"><input id="v_schl" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="Zugang"><button class="knopf" type="submit">Verbinden</button></form></li>
   </ol></div>
 </section>
-<section id="s-depot" class="gitter">
-  <div class="held"><div id="wert">…</div><p id="satz">Die App holt den neuesten Stand.</p></div>
-  <div class="kacheln" id="kacheln"></div>
-  <div class="karte b8"><div class="kopfzeile"><h2 id="c_titel">Verlauf</h2><div class="wahl" id="c_wahl" role="group" aria-label="Zeitraum"><button type="button" data-t="21">1 Monat</button><button type="button" data-t="63">3 Monate</button><button type="button" data-t="0">Alles</button></div></div><ul class="legende" id="legende"></ul><svg id="verlauf" role="img" aria-label="Verlauf"></svg><p id="ablesen" class="leise klein"></p></div>
-  <div class="karte b4"><h2 id="a_titel">Aufteilung</h2><div class="aufteilung"><svg id="ring" viewBox="0 0 160 160" aria-hidden="true"></svg><ul id="teile"></ul></div></div>
-  <div id="d_werte" class="b12 positionen"></div>
-  <button type="button" class="knopf leer" id="hg" aria-expanded="false">Hintergrund anzeigen</button>
-  <div class="karte b6"><h2>Rangliste der KI</h2><p class="leise klein" id="r_text"></p><ul class="balkenliste" id="rang"></ul></div>
-  <div class="karte b6 hoch"><h2>So bewertet sie alle Aktien</h2><p class="leise klein" id="h_text"></p><div id="hist" class="hist"></div></div>
-  <div class="karte b6"><h2>Märkte, sechs Monate</h2><p class="leise klein" id="m_text"></p><ul class="maerkte" id="maerkte"></ul></div>
-  <div class="karte b6"><h2>Branchen, letzter Monat</h2><p class="leise klein">Entwicklung in Dollar</p><ul class="balkenliste mitte" id="branchen"></ul></div>
+<section id="s-depot" hidden>
+  <div id="d_duell">
+    <div class="stand">
+      <div id="d_s1"><span class="wer" style="--f:var(--ki)">KI</span><b class="gross" id="d_ki"></b><span class="zahl" id="d_ki2"></span></div>
+      <div id="d_s2"><span class="wer" style="--f:var(--markt)">MSCI World</span><b class="gross" id="d_ma"></b><span class="zahl" id="d_ma2"></span></div>
+      <p id="d_stand"></p>
+    </div>
+    <div class="zeile"><span id="d_tag" aria-live="off"></span><div class="schalter"><div class="wahl"><button type="button" id="c_regel" aria-pressed="false">Regel ohne KI</button></div><div class="wahl" id="c_wahl" role="group" aria-label="Zeitraum"><button type="button" data-t="21">1 M</button><button type="button" data-t="63">3 M</button><button type="button" data-t="0">Alles</button></div></div></div>
+    <svg class="c" id="haupt" role="img" aria-label="Verlauf von KI-Depot und MSCI World"></svg>
+    <p class="leise klein" id="c_text" hidden>Graue Linie: eine einfache Regel ohne KI. Sie kauft die stärksten Aktien des letzten Jahres und hält sie ein Jahr.</p>
+  </div>
+  <div id="d_pos"><div class="feld"><h2 id="p_titel">Positionen</h2><div id="d_werte"></div></div></div>
+  <div class="breit" style="margin-top:10px"><dl class="werte" id="d_zahlen"></dl>
+  <div class="raster drei" id="d_mehr">
+    <div class="feld"><h2>Tag für Tag<button type="button" class="i">?</button></h2><p class="erkl" hidden>Jeder Balken ist ein Börsentag, gezeigt werden die letzten 60. Blau nach oben: Die KI lief an diesem Tag besser als der MSCI World. Orange nach unten: Der MSCI World lief besser.</p><svg class="c mittel" id="d_tage" role="img" aria-label="Täglicher Vorsprung der KI"></svg></div>
+    <div class="feld"><h2>Rückgang vom Höchststand<button type="button" class="i">?</button></h2><p class="erkl" hidden>So weit liegen beide unter ihrem bisher höchsten Stand. Je tiefer die Linie, desto mehr hätte man zwischendurch aushalten müssen.</p><svg class="c mittel" id="d_tief" role="img" aria-label="Rückgang vom Höchststand"></svg></div>
+    <div class="feld"><h2>Woher der Gewinn kommt<button type="button" class="i">?</button></h2><p class="erkl" hidden>Gewinn oder Verlust jeder Position in Euro. Die letzte Zeile enthält alles, was schon verkauft ist, und die Gebühren. Zusammen ergibt das den Stand des Depots.</p><ul class="balken" id="d_quelle"></ul></div>
+  </div></div>
 </section>
-<section id="s-verlauf" hidden>
-  <div><h1>Was die KI getan hat</h1><p class="leise" style="margin-top:8px">Jeden Samstag prüft sie 500 Aktien und die übrigen Märkte. Nach den anderen Börsentagen sieht sie die Nachrichten zu ihren Positionen durch und handelt nur bei gutem Grund.</p></div>
-  <div class="tagebuch" id="tagebuch"></div>
+<section id="s-trades" hidden>
+  <dl class="werte" id="h_zahlen"></dl>
+  <div class="raster zwei">
+    <div class="feld"><h2>Ergebnis je Verkauf<button type="button" class="i">?</button></h2><p class="erkl" hidden>Ertrag jedes verkauften Werts nach allen Kosten. Tippe eine Zeile an, um zu sehen, was die KI daraus gelernt hat.</p><ul class="balken" id="h_ergebnis"></ul></div>
+    <div class="feld"><h2>Tägliche Kontrolle<button type="button" class="i">?</button></h2><p class="erkl" hidden>Nach jedem Börsentag von Montag bis Donnerstag liest die KI die Nachrichten zu ihren Positionen. Blau heißt: Sie hat genauer geprüft. Tippe einen Tag an.</p><div id="h_tage"></div><div id="h_tag"></div></div>
+    <div class="feld ganz"><h2>Entscheidungen<button type="button" class="i">?</button></h2><p class="erkl" hidden>Jeden Samstag bewertet die KI 500 Aktien und die übrigen Märkte. Dazwischen handelt sie nur, wenn etwas passiert. Ausgeführt wird zum nächsten Handelsbeginn in New York, bei Krypto zum Tagesende.</p><div id="h_liste"></div></div>
+  </div>
+</section>
+<section id="s-markt" hidden>
+  <dl class="werte" id="m_zahlen"></dl>
+  <div class="raster zwei">
+    <div class="feld"><h2>Märkte, sechs Monate</h2><p class="leise klein" id="m_text"></p><ul class="tab" id="m_liste"></ul></div>
+    <div class="feld"><div class="zeile" style="margin:0"><h2>Branchen</h2><div class="wahl" id="m_wahl" role="group" aria-label="Zeitraum"><button type="button" data-b="branchen_1_monat">1 Monat</button><button type="button" data-b="branchen_6_monate">6 Monate</button></div></div><ul class="balken" id="m_branchen"></ul></div>
+    <div class="feld"><h2>Rangliste der KI<button type="button" class="i">?</button></h2><p class="erkl" hidden>Die besten Aktien der letzten Runde mit ihrer Note von -10 bis +10. Blau ist schon im Depot. Zur Wahl stehen außerdem sieben Aktien mit starkem Kurs und die übrigen Märkte.</p><ul class="balken" id="m_rang"></ul></div>
+    <div class="feld"><h2>Noten für alle Aktien<button type="button" class="i">?</button></h2><p class="erkl" hidden>So viele Aktien bekamen in der letzten Runde welche Note. Links schlecht, rechts gut.</p><svg class="c" id="m_noten" style="height:260px" role="img" aria-label="Verteilung der Noten"></svg></div>
+  </div>
 </section>
 <section id="s-test" hidden>
-  <div><h1 id="t_titel">Kann die KI das?</h1><p class="leise" id="t_satz" style="margin-top:8px"></p><div class="fort"><i id="t_fort"></i></div></div>
-  <div class="karte"><h2>Vier Bedingungen für echtes Geld</h2><p class="leise klein" id="t_heute"></p><ul class="pruef" id="t_pruef"></ul><p class="leise klein" id="t_zufall" style="margin-top:12px"></p></div>
-  <div class="karte"><h2>Lag die KI richtig?</h2><p class="leise" id="t_wochentext"></p><div id="wochen"></div></div>
-  <div class="karte" id="t_mehr" style="padding-block:6px"><details><summary>Mehr Zahlen</summary><div class="zahlen" id="t_zahlen" style="margin-top:8px"></div><h3 style="margin-top:20px">Lohnen sich die Entscheidungen?</h3><p class="leise klein" id="t_bilanz_text"></p><ul class="laeufe" id="t_bilanz"></ul></details></div>
-  <div class="karte"><h2>Läuft alles?</h2><p id="t_lauf"></p><p class="leise" id="t_geld" style="margin-top:6px"></p><details><summary>Letzte Läufe</summary><ul class="laeufe" id="t_laeufe"></ul></details></div>
-  <div class="karte"><h2>Dieses Gerät</h2><p class="leise">So verbindest du ein weiteres Gerät: Öffne dort die App und scanne den QR-Code. Er enthält deinen Lesezugang, zeige ihn sonst niemandem.</p><div class="knoepfe" style="margin-top:14px"><button type="button" class="knopf" id="t_qr">QR-Code zeigen</button><button type="button" class="knopf leer" id="t_kopie">Zugang kopieren</button><button type="button" class="knopf leer" id="t_trennen">Abmelden</button></div><canvas id="t_code" hidden role="img" aria-label="QR-Code mit deinem Zugang"></canvas><p id="t_meld" class="klein" role="status" style="margin-top:10px"></p></div>
-  <p class="leise klein">Reine Simulation ohne Broker, keine Anlageberatung. Kurse aus New York in Euro, mit Dividenden und ohne Steuern auf beiden Seiten. Je Order wird 1 € abgezogen.</p>
+  <div style="padding:10px 0 22px"><h1 id="t_titel"></h1><p class="leise" id="t_satz" style="margin-top:6px"></p><div class="wochen"><div class="meter"><i id="t_fort"></i></div><span style="left:50%">26 Wochen</span><span style="left:100%">52 Wochen</span></div></div>
+  <div class="raster zwei">
+    <div class="feld"><h2>Vier Bedingungen für echtes Geld</h2><p class="leise klein" id="t_heute" hidden></p><div id="t_pruef"></div></div>
+    <div class="feld"><h2>Gegen den Zufall<button type="button" class="i">?</button></h2><p class="erkl" hidden>1.000 Zufallsdepots handeln an denselben Tagen und mit denselben Gebühren wie die KI, aber mit ausgelosten Aktien. Je weiter rechts die blaue Linie steht, desto weniger sieht es nach Glück aus.</p><p id="t_zufall"></p><svg class="c mittel" id="t_los" role="img" aria-label="Verteilung der Zufallsdepots"></svg></div>
+    <div class="feld"><h2>Lag die KI richtig?<button type="button" class="i">?</button></h2><p class="erkl" hidden>Ein Balken je Woche. Nach oben heißt: Die Aktien mit guter Note liefen danach auch besser als die mit schlechter.</p><p class="leise" id="t_wochentext"></p><svg class="c mittel" id="t_wochen" role="img" aria-label="Treffer je Woche"></svg></div>
+    <div class="feld"><h2>Lohnen sich die Entscheidungen?<button type="button" class="i">?</button></h2><p class="erkl" hidden>Jede Entscheidung wird nach drei Monaten abgerechnet, beim Tausch nach Kosten. Über null heißt: Sie war besser als die Alternative.</p><p class="leise" id="t_bilanz_text"></p><ul class="laeufe" id="t_bilanz"></ul></div>
+    <div class="feld"><h2>KI-Kosten<button type="button" class="i">?</button></h2><p class="erkl" hidden>Sie gehen vom API-Guthaben ab. Probeläufe zählen hier nicht mit.</p><p id="t_geld"></p><div class="meter" style="margin:10px 0"><i id="t_geldbalken"></i></div><p class="leise klein" id="t_netto"></p></div>
+    <div class="feld"><h2>Läuft alles?</h2><p id="t_lauf"></p><details class="mehr"><summary>Letzte Läufe</summary><ul class="laeufe" id="t_laeufe"></ul></details></div>
+    <div class="feld ganz schmal"><h2>Weiteres Gerät verbinden</h2><p class="leise">Öffne dort die App und scanne den QR-Code. Er enthält deinen Lesezugang, zeige ihn sonst niemandem.</p><div class="knoepfe" style="margin-top:14px"><button type="button" class="knopf" id="t_qr">QR-Code zeigen</button><button type="button" class="knopf leer" id="t_kopie">Zugang kopieren</button><button type="button" class="knopf leer" id="t_trennen">Abmelden</button></div><canvas id="t_code" hidden role="img" aria-label="QR-Code mit deinem Zugang"></canvas><p id="t_meld" class="klein" role="status" style="margin-top:10px"></p></div>
+  </div>
+  <p class="leise klein schmal">Reine Simulation ohne Broker, keine Anlageberatung. Kurse aus New York in Euro, mit Dividenden und ohne Steuern auf beiden Seiten. Je Order wird 1 € abgezogen.</p>
 </section>
 </main>
 </div>
 <nav id="leiste" aria-label="Bereiche" hidden>
   <a href="#depot"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/></svg>Depot</a>
-  <a href="#verlauf"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Verlauf</a>
+  <a href="#trades"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg>Trades</a>
+  <a href="#markt"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Markt</a>
   <a href="#test"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9M8 12l3 3 6-7"/></svg>Test</a>
 </nav>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const z=(x,n=2)=>Number(x).toLocaleString('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n}),eur=x=>z(x)+'\u00a0€',proz=(x,n=1)=>{const y=+(100*x).toFixed(n)||0;return(y>0?'+':'')+z(y,n)+'\u00a0%'};
-const tag=s=>{const[a,b,c]=String(s).slice(0,10).split('-');return esc(`${c}.${b}.${a}`)},kurzT=s=>tag(s).slice(0,6),achsT=(s,t)=>Math.abs(Date.parse(s)-Date.parse(t))>25e9?tag(s):kurzT(s);
+const z=(x,n=2)=>Number(x).toLocaleString('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','\u2212'),eur=(x,n=2)=>z(x,n)+'\u00a0€',mitV=(x,n,e)=>{const y=+Number(x).toFixed(n)||0;return(y>0?'+':'')+z(y,n)+'\u00a0'+e},proz=(x,n=1)=>mitV(100*x,n,'%'),ton=x=>x>0?'gut':x<0?'schlecht':'';
+const tag=s=>{const[a,b,c]=String(s).slice(0,10).split('-');return esc(`${c}.${b}.${a}`)},kurzT=s=>tag(s).slice(0,6);
 const BRANCHE={'Information Technology':'Technologie','Health Care':'Gesundheit',Financials:'Finanzen',Industrials:'Industrie','Consumer Discretionary':'Konsum','Consumer Staples':'Basiskonsum',Energy:'Energie',Utilities:'Versorger',Materials:'Grundstoffe','Real Estate':'Immobilien','Communication Services':'Kommunikation'};
-const F={ki:'#FFD60A',msci:'#fff',regel:'#8A8D96'};
 const API='https://api.github.com/repos/nnkk14/ki-musterdepot',GRENZE=190;
 const lager={lies(k){try{return localStorage.getItem('kimd_'+k)}catch{return null}},setz(k,v){try{v==null?localStorage.removeItem('kimd_'+k):localStorage.setItem('kimd_'+k,v)}catch{}}};
-let schl=lager.lies('schluessel'),D=null,START=null,LAEUFE=null,FRISCH=0,punkt=null,offline=false;
-const alt=()=>{if(D?.stoerung)return ` <b style="color:var(--mittel)">Störung seit ${tag(D.stoerung.seit)}: ${esc(D.stoerung.text)}</b>`;const n=D?.stand?Math.round((Date.now()-Date.parse(D.stand))/864e5):0;const f=(LAEUFE||[]).filter(x=>x.status=='completed').slice(0,3),kaputt=f.length==3&&f.every(x=>x.conclusion=='failure');return !D?.probe&&(n>5||kaputt)?` <b style="color:var(--mittel)">${kaputt?'Die letzten drei Läufe hatten einen Fehler.':`Seit ${n} Tagen kommen keine neuen Daten.`}</b>`:''};
-const ki=()=>D?.depots?.find(x=>x.id=='ki_2000'),regel=()=>D?.depots?.find(x=>x.id=='momentum_2000');
+let schl=lager.lies('schluessel'),D=null,START=null,LAEUFE=null,FRISCH=0,punkt=null,offline=false,raum=0,mitRegel=false,zweig='branchen_1_monat';
+const alt=()=>{if(D?.stoerung)return `Störung seit ${tag(D.stoerung.seit)}: ${esc(D.stoerung.text)}`;const n=D?.stand?Math.round((Date.now()-Date.parse(D.stand))/864e5):0,f=(LAEUFE||[]).filter(x=>x.status=='completed').slice(0,3);return D?.probe?'':f.length==3&&f.every(x=>x.conclusion=='failure')?'Die letzten drei Läufe hatten einen Fehler.':n>5?`Seit ${n} Tagen kommen keine neuen Daten.`:''};
+const mitTagen=i=>D?.depots?.find(x=>x.id==i&&Object.keys(x.verlauf||{}).length),ki=()=>mitTagen('ki_2000'),regel=()=>mitTagen('momentum_2000'),kursV=w=>D.kurse?.werte?.[w],aend=v=>{const x=(v||[]).filter(y=>y!=null);return x.length>1?x.at(-1)/x[0]-1:null};
 
 /* ---------- Diagramme ---------- */
-let raum=0;
 const pfad=(v,X,Y)=>{let o='',an=false;v.forEach((y,i)=>{if(y==null){an=false;return}o+=`${an?'L':'M'}${X(i).toFixed(1)} ${Y(y).toFixed(1)}`;an=true});return o};
-// reihen: [{werte,farbe,breite}], marken: [{y,text}], kauf: Stelle auf der Zeitachse
-function zeichne(s,tage,reihen,{marken=[],kauf=-1,basis=null,punkt=null,achse=true}={}){
-  const W=s.clientWidth,H=s.clientHeight;if(!W||!tage.length)return;
-  const n=tage.length-1,all=reihen.flatMap(r=>r.werte).filter(v=>v!=null).concat(basis??[],marken.map(m=>m.y));if(!all.length)return;
-  const lo=Math.min(...all),hi=Math.max(...all),p=(hi-lo||1)*.08,fuss=achse?24:3,X=i=>3+(W-6)*(n?i/n:1),Y=v=>5+(H-fuss-8)*(1-(v-lo+p)/(hi-lo+2*p)),h=reihen.at(-1),i=punkt??h.werte.findLastIndex(v=>v!=null);
-  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const stufe=[1,2,5,10,20,50,100,200].find(x=>(hi-lo)/x<=4)||500,linien=basis==null?[]:Array.from({length:12},(_,j)=>(Math.ceil(lo/stufe)+j)*stufe).filter(y=>y<=hi&&Math.abs(Y(y)-Y(0))>14);
-  s.innerHTML=(basis==null?'':linien.map(y=>`<line x1="0" x2="${W}" y1="${Y(y)}" y2="${Y(y)}" style="stroke:var(--trenner)"/>`).join('')+`<line x1="0" x2="${W}" y1="${Y(basis)}" y2="${Y(basis)}" style="stroke:var(--linie)"/>`)+(h.flaeche?`<path d="${pfad(h.werte,X,Y)}L${X(h.werte.findLastIndex(v=>v!=null)).toFixed(1)} ${H-fuss}L${X(h.werte.findIndex(v=>v!=null)).toFixed(1)} ${H-fuss}Z" style="fill:${h.farbe};opacity:.13"/>`:'')
-    +marken.map(m=>`<line x1="0" x2="${W}" y1="${Y(m.y)}" y2="${Y(m.y)}" style="stroke:var(--mittel);stroke-dasharray:4 5"/><text x="0" y="${Y(m.y)-5}">${m.text}</text>`).join('')
-    +reihen.map(r=>`<path d="${pfad(r.werte,X,Y)}" style="fill:none;stroke:${r.farbe};stroke-width:${r.breite||2};stroke-linejoin:round;stroke-linecap:round"/>`).join('')
-    +(kauf>=0&&h.werte[kauf]!=null?`<line x1="${X(kauf)}" x2="${X(kauf)}" y1="4" y2="${H-fuss}" style="stroke:var(--linie)"/><circle cx="${X(kauf)}" cy="${Y(h.werte[kauf])}" r="5" style="fill:#000;stroke:${F.ki};stroke-width:3"/><text x="${X(kauf)+(kauf>n*.7?-9:9)}" y="14" text-anchor="${kauf>n*.7?'end':'start'}">Kauf</text>`:'')
-    +(punkt==null?'':`<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H-fuss}" style="stroke:var(--linie)"/>`)+(i>=0&&h.werte[i]!=null?`<circle cx="${X(i)}" cy="${Y(h.werte[i])}" r="${achse?5.5:3.5}" style="fill:${h.farbe}"/>`:'')
-    +(basis==null?'':[[basis,'Start'],...linien.map(y=>[y,(y>0?'+':'')+y+' %'])].map(([y,t])=>`<text x="0" y="${Y(y)-5}">${t}</text>`).join(''))+(n?'':reihen.map(r=>r.werte[0]==null?'':`<circle cx="${X(0)}" cy="${Y(r.werte[0])}" r="5" style="fill:${r.farbe}"/>`).join(''))
-    +(achse?`<text x="0" y="${H-4}">${achsT(tage[0],tage[n])}</text><text x="${W}" y="${H-4}" text-anchor="end">${achsT(tage[n],tage[0])}</text>`:'')}
-const kursV=w=>D.kurse?.werte?.[w],aend=v=>{const x=(v||[]).filter(y=>y!=null);return x.length>1?x.at(-1)/x[0]-1:null};
-function hauptchart(){
-  const d=ki(),s=$('verlauf');
-  if(d){const t1=Object.keys(d.verlauf),vor=new Date(Date.parse(t1[0])-864e5).toISOString().slice(0,10),mit=x=>({[vor]:d.start,...x}),V=mit(d.verlauf),MS=mit(d.msci_verlauf),t0=Object.keys(V),t=raum?t0.slice(-raum-1):t0,r=regel()?mit(regel().verlauf):{},o=(x,q)=>{const b=x[q[0]]??d.start;return q.map(k=>x[k]==null?null:100*(x[k]/b-1))};
-    const q=raum?t:t,start=raum&&t0.length>raum+1,wert=(x)=>start?o(x,q):q.map(k=>x[k]==null?null:100*(x[k]/d.start-1)),R=[{werte:wert(r),farbe:F.regel},{werte:wert(MS),farbe:F.msci},{werte:wert(V),farbe:F.ki,breite:3.5,flaeche:true}];
-    zeichne(s,q,R,{basis:0,punkt});const i=punkt??q.length-1,l=[['KI-Depot',2,F.ki],['MSCI World',1,F.msci],['Einfache Regel',0,F.regel]];
-    $('legende').innerHTML=l.map(([n,k,f])=>`<li><i style="--f:${f}"></i>${n} <b>${R[k].werte[i]==null?'':proz(R[k].werte[i]/100)}</b></li>`).join('');
-    $('ablesen').textContent=punkt==null?'Einfache Regel: die stärksten Aktien des letzten Jahres kaufen und ein Jahr halten, ganz ohne KI.':`${tag(q[i])}: KI-Depot ${eur(V[q[i]])}, MSCI World ${eur(MS[q[i]])}`;return}
-  const m=kursV('URTH');if(!m)return;const T=D.kurse.tage,a=raum?-raum-1:0,v=m.slice(a),t=T.slice(a),b=v.find(x=>x!=null),i=punkt??v.length-1;
-  zeichne(s,t,[{werte:v.map(x=>x==null?null:100*(x/b-1)),farbe:F.msci,breite:3,flaeche:true}],{basis:0,punkt});
-  $('legende').innerHTML=`<li><i style="--f:#fff"></i>MSCI World <b>${v[i]==null?'':proz(v[i]/b-1)}</b></li>`;$('ablesen').textContent=punkt==null?'':tag(t[i])}
-function ringe(teile){const V=2*Math.PI,g=teile.reduce((a,t)=>a+t.wert,0)||1,sp=teile.length>1?.1:0;let s=0;const P=w=>`${(80+62*Math.sin(w)).toFixed(2)} ${(80-62*Math.cos(w)).toFixed(2)}`;
-  $('ring').innerHTML=teile.map(t=>{const a=s/g*V+sp/2;s+=t.wert;const b=Math.max(a+.01,s/g*V-sp/2-(teile.length>1?0:.001));return `<path d="M${P(a)}A62 62 0 ${b-a>Math.PI?1:0} 1 ${P(b)}" style="fill:none;stroke:${t.farbe};stroke-width:20"/>`}).join('');
-  $('teile').innerHTML=teile.map(t=>`<li style="--f:${t.farbe}"><b>${esc(t.name)}</b><span class="leise">${z(100*t.wert/g,0)}\u00a0%</span></li>`).join('')}
-/* ---------- Depot ---------- */
-const TEIL=['var(--akzent)','#D4AF00','#A38700','#746000','#4B3E00'],liste=l=>new Intl.ListFormat('de').format(l);
-const grund=x=>x.kaufgrund||x.widerlegt_wenn?`${x.kaufgrund?`<p style="margin-top:12px">${esc(x.kaufgrund)}</p>`:''}<details><summary>Plan der KI</summary>${x.ausloeser?`<p><b style="font-weight:600">Soll den Kurs bewegen:</b> ${esc(x.ausloeser)}</p>`:''}${x.ausblick?`<p><b style="font-weight:600">Erwartet nach drei Monaten:</b> ${proz(x.ausblick[0]/100,0)}. Im guten Fall über ${proz(x.ausblick[1]/100,0)}, im schlechten unter ${proz(x.ausblick[2]/100,0)}.</p>`:''}${x.widerlegt_wenn?`<p><b style="font-weight:600">Falsch wäre es, wenn:</b> ${esc(x.widerlegt_wenn)}</p>`:''}${x.wert==null?'':'<p class="leise klein">Fällt der Kurs unter die gestrichelte Linie, prüft die KI in der Nacht darauf neu.</p>'}</details>`:'';
-const karteP=(x,i)=>`<article class="karte position"><header><h3>${esc(x.name)}</h3><b>${x.wert==null?'':eur(x.wert)}</b><span class="leise klein">${esc(BRANCHE[x.branche]||x.branche||'')}</span><span class="klein" style="color:${x.seit_kauf<0?'var(--schlecht)':'var(--gut)'}">${x.seit_kauf==null?'':proz(x.seit_kauf)+' seit Kauf'}</span></header><svg class="pchart" data-i="${i}" role="img" aria-label="Kurs von ${esc(x.name)}, sechs Monate"></svg>${grund(x)}</article>`;
-let POS=[];
-function kleine(){
-  document.querySelectorAll('.pchart').forEach(s=>{const x=POS[s.dataset.i],v=kursV(x?.kuerzel);if(!v){s.remove();return}
-    const T=D.kurse.tage,k=x.gekauft&&x.gekauft>=T[0]?T.findIndex(t=>t>=x.gekauft):-1,d0=ki(),m=[];
-    const u=D.marken?.[x.kuerzel]?.unter;if(d0&&u)m.push({y:u,text:'KI prüft neu'});
-    zeichne(s,T,[{werte:v,farbe:F.ki,breite:2.5,flaeche:true}],{kauf:k,marken:m})});
-  document.querySelectorAll('.mini').forEach(s=>zeichne(s,D.kurse.tage,[{werte:kursV(s.dataset.w),farbe:'#fff',breite:2}],{achse:false}))}
-function depot(){
-  const d=ki(),r=regel(),kachel=l=>$('kacheln').innerHTML=l.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
-  document.querySelectorAll('#c_wahl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==raum));
-  if(d){
-    const v=d.rendite-d.msci,gl=Math.abs(v)<.0005,w=Object.values(d.verlauf);
-    $('wert').textContent=eur(d.wert);$('satz').innerHTML=`<b>${proz(d.rendite)}</b> seit dem Start mit ${z(d.start,0)} €. ${gl?'Gleichauf mit dem MSCI World.':`Das sind <b>${z(Math.abs(v)*100,1)} Prozentpunkte ${v>0?'mehr':'weniger'}</b> als der MSCI World.`}${d.bestand.length>2?'':d.bestand.length?` Im Depot: ${esc(liste(d.bestand.map(x=>x.name)))}.`:' Das Geld liegt gerade in der Kasse.'}${w.length<=5&&d.rendite<0&&d.rendite>-.02?' Am Anfang drücken vor allem die Gebühren.':''}${(D.koennen?.wochen||0)<26?' <span class="leise">Ob das Können oder Glück ist, zeigt erst die Prüfung im Juli.</span>':''}${alt()}`;
-    const ab=(x,n)=>Math.abs(x)<.0005?['Gegen '+n.replace('dem','den').replace('der','die').replace('einfachen','einfache'),'gleichauf']:[(x<0?'Hinter ':'Vor ')+n,z(Math.abs(100*x),1)+' Punkte'];kachel([ab(v,'dem MSCI World'),r?ab(d.rendite-r.rendite,'der einfachen Regel'):['Einfache Regel','folgt'],['Letzter Handelstag',w.length>1?proz(w.at(-1)/w.at(-2)-1):proz(w[0]/d.start-1)],['Gebühren bisher',eur(d.gebuehren)]]);
-    $('c_titel').textContent='KI gegen Markt';$('a_titel').textContent='Aufteilung';POS=d.bestand;
-    ringe([...d.bestand.map((x,i)=>({name:x.name,wert:x.wert,farbe:TEIL[i%5]})),...(d.kasse>=.5?[{name:'Kasse',wert:d.kasse,farbe:'var(--spur)'}]:[])]);
-  }else{ // vor dem ersten Handelstag
-    const e=(D.entscheidungen||[]).find(x=>/^ki_2000?$/.test(x.depot)),k=e?.orders.filter(o=>o[0]=='kaufen')||[],n=START?Math.max(0,Math.round((Date.parse(START)-Date.parse(berlin(new Date()).tag))/864e5)):null;
-    $('wert').textContent=eur(2000);$('satz').innerHTML=D.probe?(n===0?'Heute ab 6:17 Uhr läuft die erste Runde, bei Verspätung von GitHub auch später. Bis sie fertig ist, siehst du hier die Generalprobe mit echten Daten.':`Startkapital. Bis zum Start am <b>${START?tag(START):'Samstag'}</b> siehst du hier die Generalprobe mit echten Daten.`):esc(D.hinweis||'Startkapital. Die erste Runde läuft am Samstag.')+alt();
-    const m=kursV('URTH');kachel([D.probe?(n===0?['Erste Runde','heute']:['Start in',n==1?'1 Tag':n+' Tagen']):['Erste Käufe',k.length?'nächster Handelstag':'keine'],['Gegner','MSCI World'],['Bewertete Aktien',z(Object.values(D.verteilung||{}).reduce((a,b)=>a+b,0),0)],['MSCI World, sechs Monate',aend(m)==null?'':proz(aend(m))]]);
-    $('c_titel').textContent='Das muss die KI schlagen';$('a_titel').textContent=D.probe?'Wahl in der Generalprobe':'Geplante Aufteilung';
-    POS=k.map(o=>({kuerzel:o[1],name:o[2],kaufgrund:o[3],widerlegt_wenn:o[4],branche:o[5],ausloeser:o[6],ausblick:o[7]}));
-    ringe(k.length?k.map((o,i)=>({name:o[2],wert:1,farbe:TEIL[i%5]})):[{name:'Kasse',wert:1,farbe:'var(--spur)'}])}
-  $('d_werte').innerHTML=POS.map(karteP).join('');$('d_werte').hidden=!POS.length;
-  const R=(D.rangliste||[]).slice(0,8);$('rang').closest('.karte').hidden=!R.length;$('r_text').textContent='Die besten Aktien der letzten Runde, von -10 bis +10. Zur Wahl standen außerdem sieben Aktien mit starkem Kurs und die übrigen Märkte.';
-  $('rang').innerHTML=R.map(x=>{const da=POS.some(p=>p.kuerzel==x.wert);return `<li><span>${esc(x.name)}${da?' <b style="color:var(--akzent)">im Depot</b>':''}</span><b>+${Number(x.urteil)}</b><span class="bahn"><i style="--w:${10*Math.max(0,Number(x.urteil))}%;--f:${da?'var(--akzent)':'#8A8D96'}"></i></span></li>`}).join('').replaceAll('+-','-').replaceAll('im Depot',d?'im Depot':'gewählt');
-  const H=D.verteilung||{},hk=Object.keys(H).map(Number),sum=Object.values(H).reduce((a,b)=>a+b,0),mx=Math.max(1,...Object.values(H));$('hist').closest('.karte').hidden=!sum;
-  $('h_text').textContent=`${sum} Aktien, je Säule eine Note. Links schlecht, rechts gut.`;
-  if(sum)$('hist').innerHTML=Array.from({length:Math.max(...hk)-Math.min(...hk)+1},(_,i)=>i+Math.min(...hk)).map(k=>`<div title="Note ${k}: ${Number(H[k])||0} Aktien"><i style="--h:${100*(H[k]||0)/mx}%;--f:${k>=6?'var(--akzent)':k<0?'var(--spur)':'#8A8D96'}"></i><span style="color:#fff">${Number(H[k])||''}</span><span>${k}</span></div>`).join('');
-  const M=[['URTH','MSCI World'],['QQQ','Nasdaq 100'],['GLD','Gold'],['BTC/USD','Bitcoin'],['USO','Öl'],['TLT','Anleihen']].filter(([w])=>kursV(w));$('maerkte').closest('.karte').hidden=M.length<3;$('branchen').closest('.karte').style.gridColumn=M.length<3?'1/-1':'';
-  const mt=(D.kurse?.tage||[])[Math.min(...M.map(([w])=>kursV(w).findLastIndex(x=>x!=null)))];$('m_text').textContent=mt&&mt<D.kurse.tage.at(-1)?`Ohne MSCI World zuletzt am ${tag(mt)} geholt, das Programm holt sie samstags.`:'';
-  $('maerkte').innerHTML=M.map(([w,n])=>`<li><span>${n}</span><svg class="mini" data-w="${esc(w)}" aria-hidden="true"></svg><span>${proz(aend(kursV(w)))}</span></li>`).join('');
-  const B=Object.entries(D.marktlage?.branchen_1_monat||{}),g=Math.max(.001,...B.map(x=>Math.abs(x[1])));$('branchen').closest('.karte').hidden=!B.length;
-  $('branchen').innerHTML=B.map(([n,v])=>`<li><span>${esc(BRANCHE[n]||n)}</span><span class="bahn"><i style="--l:${v>0?50:50-50*Math.abs(v)/g}%;--w:${50*Math.abs(v)/g}%;--f:${v>0?'var(--akzent)':'var(--linie)'}"></i></span><span>${proz(v)}</span></li>`).join('');
-  hauptchart();kleine()}
+const stufen=(lo,hi,n=4)=>{const s=[.1,.2,.5,1,2,5,10,20,50,100,200,500].find(x=>(hi-lo)/x<=n)||1e3;return Array.from({length:n+2},(_,j)=>+((Math.ceil(lo/s-1e-9)+j)*s).toFixed(2)).filter(y=>y<=hi+1e-9)};
+const proL=y=>(y>0?'+':'')+String(y).replace('-','\u2212').replace('.',',')+' %';
+const flaeche=(s,f)=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=f(W,H)};
+const datum=(W,H,t,X)=>{const n=t.length-1,k=Math.max(1,Math.min(n,Math.floor((X(n)-X(0))/130))),jahr=Date.parse(t[n])-Date.parse(t[0])>25e9;return Array.from({length:k+1},(_,i)=>Math.round(i*n/k)).map((i,j)=>`<text x="${X(i)}" y="${H-3}" text-anchor="${j==0?'start':j==k?'end':'middle'}">${jahr?tag(t[i]).slice(3):kurzT(t[i])}</text>`).join('')};
+// Hauptbild: Die Fläche zwischen beiden Linien trägt die Farbe dessen, der vorn liegt
+function duell(s,t,k,m,r,i){flaeche(s,(W,H)=>{
+  const n=t.length-1,re=52,fu=24,al=[...(k||[]),...m,...(r||[]),0].filter(x=>x!=null),lo=Math.min(...al),hi=Math.max(...al),p=(hi-lo||1)*.07,X=j=>n?j/n*(W-re):(W-re)/2,Y=v=>6+(H-fu-10)*(1-(v-lo+p)/(hi-lo+2*p)),L=m.findLastIndex(x=>x!=null),unten=H-fu;
+  const st=stufen(lo,hi,5).filter(y=>y&&Math.abs(Y(y)-Y(0))>15);
+  let o=st.map(y=>`<line class="netz" x1="0" x2="${W-re}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${W}" y="${Y(y)+4.5}" text-anchor="end">${proL(y)}</text>`).join('')+`<line class="null" x1="0" x2="${W-re}" y1="${Y(0)}" y2="${Y(0)}"/><text x="${W}" y="${Y(0)+4.5}" text-anchor="end">Start</text>`;
+  if(k&&L>0){const M=pfad(m,X,Y),rueck=m.map((y,j)=>[X(j),y]).slice(0,L+1).reverse().map(([x,y])=>`L${x.toFixed(1)} ${Y(y).toFixed(1)}`).join(''),z=pfad(k.slice(0,L+1),X,Y)+rueck+'Z';
+    o+=`<clipPath id="ob"><path d="${M}L${X(L)} -50L${X(0)} -50Z"/></clipPath><clipPath id="un"><path d="${M}L${X(L)} ${H+50}L${X(0)} ${H+50}Z"/></clipPath><path d="${z}" clip-path="url(#ob)" style="fill:var(--ki);opacity:.2"/><path d="${z}" clip-path="url(#un)" style="fill:var(--markt);opacity:.2"/>`}
+  const li=(v,f,b)=>`<path d="${pfad(v,X,Y)}" style="fill:none;stroke:var(--${f});stroke-width:${b};stroke-linejoin:round;stroke-linecap:round"/>`;
+  o+=(r?li(r,'leise',1.5):'')+li(m,'markt',2)+(k?li(k,'ki',2.5):'');
+  const j=i??L;if(i!=null)o+=`<line class="null" x1="${X(j)}" x2="${X(j)}" y1="0" y2="${unten}"/>`;
+  for(const[v,f]of[[m,'markt'],[k,'ki']])if(v&&v[j]!=null)o+=`<circle cx="${X(j)}" cy="${Y(v[j])}" r="5" style="fill:var(--${f});stroke:var(--grund);stroke-width:2"/>`;
+  return o+datum(W-re,H,t,X)})}
+// Säulen um eine Nulllinie. werte: [{v,f,t}], t ist der Text beim Antippen
+function saeulen(s,w,{einheit=y=>proL(y),unten=null,null0=true,tage=null}={}){flaeche(s,(W,H)=>{
+  const re=null0?48:0,fu=unten||tage?22:6,lo=Math.min(0,...w.map(x=>x.v)),hi=Math.max(0,...w.map(x=>x.v)),p=(hi-lo||1)*.04,Y=v=>4+(H-fu-8)*(1-(v-lo+p)/(hi-lo+2*p)),b=(W-re)/Math.max(w.length,null0?20:1),d=Math.min(24,Math.max(1.5,b-2)),X=j=>j*b+b/2;
+  const st=null0?stufen(lo,hi,4).filter(y=>y&&Math.abs(Y(y)-Y(0))>15):[];
+  return st.map(y=>`<line class="netz" x1="0" x2="${W-re}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${W}" y="${Y(y)+4.5}" text-anchor="end">${einheit(y)}</text>`).join('')+w.map((x,j)=>{const h=Math.abs(Y(x.v)-Y(0)),r=Math.min(3,h,d/2),l=X(j)-d/2,y0=Y(0),y1=Y(x.v),v=x.v>=0?1:-1;return h<.3?'':`<path d="M${l} ${y0}V${y1+v*r}Q${l} ${y1} ${l+r} ${y1}H${l+d-r}Q${l+d} ${y1} ${l+d} ${y1+v*r}V${y0}Z" style="fill:var(--${x.f})"/>`}).join('')+`<line class="null" x1="0" x2="${W-re}" y1="${Y(0)}" y2="${Y(0)}"/>`+(null0?`<text x="${W}" y="${Y(0)+4.5}" text-anchor="end">0</text>`:'')+w.map((x,j)=>`<rect x="${X(j)-b/2}" y="0" width="${b}" height="${H}" style="fill:transparent" data-t="${x.t}"/>`+(unten&&x.u!=null?`<text x="${X(j)}" y="${H-4}" text-anchor="middle">${x.u}</text>`:'')).join('')+(tage?.length?`<text x="0" y="${H-4}">${kurzT(tage[0])}</text>`+(tage.length>7?`<text x="${w.length*b}" y="${H-4}" text-anchor="end">${kurzT(tage.at(-1))}</text>`:''):'')})}
+function linien(s,t,reihen){flaeche(s,(W,H)=>{const n=t.length-1,re=48,fu=22,lo=Math.min(-.5,...reihen.flatMap(r=>r.v)),X=j=>n?j/n*(W-re):0,Y=v=>6+(H-fu-10)*(v/(lo*1.05));
+  return stufen(lo,0,4).map(y=>`<line class="${y?'netz':'null'}" x1="0" x2="${W-re}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${W}" y="${Y(y)+4.5}" text-anchor="end">${y?proL(y):'0'}</text>`).join('')+reihen.map(r=>`<path d="${pfad(r.v,X,Y)}L${X(n)} ${Y(0)}L0 ${Y(0)}Z" style="fill:var(--${r.f});opacity:.1"/><path d="${pfad(r.v,X,Y)}" style="fill:none;stroke:var(--${r.f});stroke-width:2;stroke-linejoin:round"/>`).join('')+datum(W-re,H,t,X)+t.map((k,i)=>`<rect x="${X(i)-(W-re)/n/2}" y="0" width="${(W-re)/(n||1)}" height="${H-fu}" style="fill:transparent" data-t="${tag(k)}: ${reihen.map(r=>`${r.n} ${proz(r.v[i]/100)}`).join(', ')}"/>`).join('')})}
+const fein=s=>{const v=kursV(s.dataset.w);if(!v)return;const f=s.dataset.f||'leise';flaeche(s,(W,H)=>{const q=v.filter(x=>x!=null),lo=Math.min(...q),hi=Math.max(...q),n=v.length-1,X=j=>j/n*(W-5)+1,Y=y=>3+(H-6)*(1-(y-lo)/(hi-lo||1)),i=v.findLastIndex(x=>x!=null);return `<path d="${pfad(v,X,Y)}" style="fill:none;stroke:var(--${f});stroke-width:1.6;stroke-linejoin:round"/><circle cx="${X(i)}" cy="${Y(v[i])}" r="2.6" style="fill:var(--${f})"/>`})};
+// Kurs einer Position mit Kauf, Prüfmarke und der Spanne, die die KI für drei Monate genannt hat
+function position(s,x){const v=kursV(x.kuerzel),T=D.kurse.tage;if(!v){s.remove();return}flaeche(s,(W,H)=>{
+  const L=v.findLastIndex(y=>y!=null),g=x.gekauft&&x.gekauft>=T[0]?T.findIndex(t=>t>=x.gekauft):-1,k=x.gekauft?g:L,a=x.ausblick&&k>=0?x.ausblick:null,von=Math.max(0,Math.min(k<0?0:k-63,L-63)),bis=a?Math.max(L,k+63):L,re=a?46:0,p0=k>=0?v[k]:null,ziel=a?a.map(q=>p0*(1+q/100)):[],u=x.gekauft?D.marken?.[x.kuerzel]?.unter:null;
+  const al=[...v.slice(von,L+1).filter(y=>y!=null),...ziel,...(u?[u]:[])],lo=Math.min(...al),hi=Math.max(...al),p=(hi-lo||1)*.06,X=j=>(j-von)/(bis-von||1)*(W-re-4)+2,Y=y=>6+(H-28)*(1-(y-lo+p)/(hi-lo+2*p)),f='ki';
+  let o='';
+  if(a){const E=X(k+63),lab=[[ziel[1],a[1]],[ziel[0],a[0]],[ziel[2],a[2]]].map(([y,q])=>[Y(y),q]);for(let i=1;i<3;i++)lab[i][0]=Math.max(lab[i][0],lab[i-1][0]+15);
+    o+=`<path d="M${X(k)} ${Y(p0)}L${E} ${Y(ziel[1])}L${E} ${Y(ziel[2])}Z" style="fill:var(--ki);opacity:.12"/><path d="M${X(k)} ${Y(p0)}L${E} ${Y(ziel[0])}" style="stroke:var(--ki);stroke-width:1.5;stroke-dasharray:3 4"/>`+lab.map(([y,q])=>`<text x="${W}" y="${y+4.5}" text-anchor="end">${proL(q)}</text>`).join('')}
+  if(u)o+=`<line x1="0" x2="${W-re}" y1="${Y(u)}" y2="${Y(u)}" style="stroke:var(--warn);stroke-width:1.5;stroke-dasharray:6 4"/><text class="r" x="0" y="${Y(u)-6}">KI prüft neu</text>`;
+  o+=`<path d="${pfad(v.map((y,j)=>j<von?null:y),X,Y)}" style="fill:none;stroke:var(--${f});stroke-width:2;stroke-linejoin:round"/>`;
+  if(x.gekauft&&g>=0)o+=`<circle cx="${X(g)}" cy="${Y(v[g])}" r="4.5" style="fill:var(--grund);stroke:var(--ki);stroke-width:2"/><text class="r" x="${X(g)}" y="${Y(v[g])-12}" text-anchor="middle">Kauf</text>`;
+  return o+`<circle cx="${X(L)}" cy="${Y(v[L])}" r="4.5" style="fill:var(--ki);stroke:var(--grund);stroke-width:2"/><text x="0" y="${H-3}">${kurzT(T[von])}</text>${a?`<text x="${X(k+63)}" y="${H-3}" text-anchor="end">in 3 Monaten</text>`:`<text x="${W}" y="${H-3}" text-anchor="end">${kurzT(T[L])}</text>`}`})}
+const werte=(i,l)=>$(i).innerHTML=l.map(([a,b,c,t])=>`<div><dt>${a}</dt><dd class="zahl ${t||''}">${b}</dd><dd>${c||'\u00a0'}</dd></div>`).join('');
+// Balken links und rechts der Null. l: [[Name, Wert, Text, Farbe, Zusatz]]
+const balken=(i,l,leer)=>{const mi=Math.min(0,...l.map(x=>x[1])),ma=Math.max(0,...l.map(x=>x[1])),g=(ma-mi)||1,n=-100*mi/g;$(i).innerHTML=l.map(([a,v,t,f,zu])=>{const r=`<span>${a}</span><span class="bahn${mi<0?' null0':''}" style="--n:${n}%"><i style="--l:${v<0?n-100*-v/g:n}%;--w:${100*Math.abs(v)/g}%;--f:var(--${f});--r:${v<0?'3px 0 0 3px':'0 3px 3px 0'}"></i></span><span class="zahl">${t}</span>`;return zu?`<li><details><summary>${r}</summary><p class="leise klein" style="padding:4px 0 8px">${zu}</p></details></li>`:`<li>${r}</li>`}).join('')||(leer?`<li style="display:block" class="leise">${leer}</li>`:'')};
 
-/* ---------- Verlauf ---------- */
-function verlauf(){
-  const e=(D.entscheidungen||[]).filter(x=>x.depot=='ki_2000'||(D.probe&&x.depot=='aktiv_200')),tr=ki()?.trades||[],le=D.lehren||[];
-  const betrag=(x,o,art)=>{const y=tr.findLast(y=>y.kuerzel==o[1]&&y.art==art&&y.fuer==x.wirksam_nach);return y?eur(y.betrag):''},am=x=>tag(x.datum||x.tag),nein=x=>(x.abgelehnt||[]).map(([,n,g])=>`<p class="leise klein" style="margin-top:8px">Vom Programm abgelehnt: ${esc(n)}. ${esc(g[0].toUpperCase()+g.slice(1))}.</p>`).join(''),zeit=x=>`<div class="zeile"><span>${am(x)}</span><span>${x.anlass=='Wochenrunde'?'Wochenrunde':'Zwischendurch'}</span></div>`;
-  const aus=(D.ausfaelle||[]).map(a=>`<article class="karte eintrag"><div class="zeile"><span>Runde vom ${tag(new Date(Date.parse(a.stichtag)+864e5).toISOString())}</span><span>Ausgefallen</span></div><p>${esc(a.grund)}. In dieser Woche gab es keine neue Auswahl.</p></article>`).join(''),mel=ki()?.meldungen||[],hin=mel.length?`<article class="karte eintrag"><h3>Hinweise des Programms</h3>${mel.map(([t,m])=>`<p class="klein" style="margin-top:6px"><span class="leise">${tag(t)}</span> ${esc(m)}</p>`).join('')}</article>`:'';
-  const K=D.kontrollen||[],kz=k=>`<p style="margin-top:6px">${esc(k.text)}</p>${k.positionen.length?`<ul class="handel" style="margin-top:10px">${k.positionen.map(p=>`<li style="grid-template-columns:minmax(0,1fr)"><b>${esc(p.name)}</b><p style="grid-column:auto" class="leise klein">${esc(p.neues)}${p.grund?` <span style="color:var(--mittel)">${esc(p.grund)}</span>`:''}</p></li>`).join('')}</ul>`:''}`,
-    kon=K.length?`<article class="karte eintrag"><div class="zeile"><span>Börsentag ${tag(K[0].tag)}</span><span>Tägliche Kontrolle</span></div><h3>${K[0].folge?'Genauer geprüft':'Nichts zu tun'}</h3><p>${esc(K[0].text)}</p><details><summary>Zu jeder Position</summary>${kz({...K[0],text:''})}</details>${K.length>1?`<details><summary>Frühere Kontrollen</summary>${K.slice(1).map(k=>`<div style="padding:8px 0"><p class="leise klein">${tag(k.tag)}${k.folge?', genauer geprüft':''}</p><p>${esc(k.text)}</p></div>`).join('')}</details>`:''}</article>`:'';
-  $('tagebuch').innerHTML=hin+kon+aus+e.map((x,i)=>{const k=x.orders.filter(o=>o[0]=='kaufen'),v=x.orders.filter(o=>o[0]!='kaufen');
-    const warum=`${x.anlass=='Wochenrunde'?'':`<p class="leise klein" style="margin-bottom:8px">Anlass: ${esc(String(x.anlass).replace(/^Sonderkontrolle\. /,''))}</p>`}<p>${esc(x.text)}</p>${nein(x)}`,offen=x.orders.some(o=>!betrag(x,o,o[0]=='kaufen'?'Kauf':'Verkauf')),lauft=offen&&!D.probe&&!(D.stand>(x.wirksam_nach||x.tag)),weg=offen&&!lauft&&!D.probe?'entfallen':'',nichts=weg&&!x.orders.some(o=>betrag(x,o,o[0]=='kaufen'?'Kauf':'Verkauf'));
-    if(!x.orders.length)return `<article class="karte eintrag still"><details><summary><span>${am(x)}</span><span>${x.abgelehnt?.length?'Vom Programm abgelehnt':'Nichts getan'}</span></summary>${warum}</details></article>`;
-    return `<article class="karte eintrag">${zeit(x)}<h3>${D.probe?'In der Probe gewählt':nichts?'Nicht ausgeführt':k.length&&v.length?(lauft?'Tausch geplant':'Getauscht'):k.length?(lauft?'Kauf geplant':'Gekauft'):lauft?'Verkauf geplant':'Verkauft'}${weg&&!nichts?', nicht vollständig ausgeführt':''}</h3>${lauft?'<p class="leise klein">Ausgeführt wird zum nächsten Handelsbeginn, bei Krypto zum Tagesende.</p>':''}<ul class="handel">${v.map(o=>{const l=le.findLast(l=>l.wert==o[1]&&l.verkauft>x.tag);return `<li><span>Verkauf</span><b>${esc(o[2])}</b><span>${l&&betrag(x,o,'Verkauf')?proz(l.ertrag/100):betrag(x,o,'Verkauf')||weg}</span>${l&&betrag(x,o,'Verkauf')?`<p class="leise klein">Gelernt: ${esc(l.lehre)}</p>`:''}</li>`}).join('')}${k.map(o=>`<li><span>Kauf</span><b>${esc(o[2])}</b><span>${betrag(x,o,'Kauf')||weg}</span></li>`).join('')}</ul><details><summary>Warum?</summary>${warum}</details></article>`}).join('')||'<div class="karte"><p>Hier steht nach der ersten Runde am Samstag, was die KI gekauft hat und warum.</p></div>'}
+/* ---------- Depot ---------- */
+// Reihen für den gewählten Zeitraum, in Prozent ab dessen Beginn
+function reihen(){const d=ki();if(!d)return null;const t1=Object.keys(d.verlauf),vor=new Date(Date.parse(t1[0])-864e5).toISOString().slice(0,10),mit=x=>{let w=d.start;return Object.fromEntries([vor,...t1].map((k,i)=>[k,w=i?x?.[k]??w:w]))},V=mit(d.verlauf),M=mit(d.msci_verlauf),R=regel()?mit(regel().verlauf):null,alle=Object.keys(V),t=raum?alle.slice(-raum-1):alle,p=x=>t.map(k=>x[k]==null?null:100*(x[k]/(x[t[0]]??d.start)-1));
+  return{t,V,M,k:p(V),m:p(M),r:R&&mitRegel?p(R):null,ganz:t.length==alle.length}}
+function oben(){
+  const q=reihen(),setze=(a,b,c,e,s,f)=>{$('d_ki').textContent=a;$('d_ki2').textContent=b;$('d_ma').textContent=c;$('d_ma2').textContent=e;$('d_stand').innerHTML=s;$('d_stand').style.setProperty('--f',`var(--${f?f+'-t':'text'})`);$('d_s1').classList.toggle('zurueck',f=='markt');$('d_s2').classList.toggle('zurueck',f=='ki')};
+  if(q){const i=punkt??q.t.length-1,a=q.k[i],b=q.m[i],v=a-b,gl=Math.abs(v)<.05;
+    setze(proz(a/100),eur(q.V[q.t[i]]),b==null?'':proz(b/100),q.M[q.t[i]]==null?'':eur(q.M[q.t[i]]),gl?'Gleichstand':`<b>${v>0?'KI':'Der Markt'} liegt ${z(Math.abs(v),1)} Punkte vorn</b>`,gl?'':v>0?'ki':'markt');
+    $('d_tag').textContent=punkt!=null&&i?tag(q.t[i]):q.ganz?`Seit dem Start am ${tag(q.t[1]||q.t[0])}`:`Seit dem ${tag(q.t[0])}`;
+    duell($('haupt'),q.t,q.k,q.m,q.r,punkt);return}
+  const m=kursV('URTH');if(!m)return;const T=D.kurse.tage,b=m.find(x=>x!=null),i=punkt??m.findLastIndex(x=>x!=null),e=(D.entscheidungen||[]).find(x=>x.depot=='ki_2000'),n=START?Math.max(0,Math.round((Date.parse(START)-Date.parse(berlin(new Date()).tag))/864e5)):null;
+  setze(eur(2000,0),'Startgeld',eur(2000,0),'Startgeld',D.probe?`Gleichstand. Die erste Runde läuft ${n===0?'heute':n===1?'morgen':'am '+tag(START)}.`:e?.orders.length?'Gleichstand. Gekauft wird am nächsten Handelstag.':esc(D.hinweis)||'Gleichstand. Die erste Runde folgt am Samstag.');
+  $('d_tag').textContent=punkt==null?'Der Gegner in den letzten sechs Monaten':`${tag(T[i])}: MSCI World ${m[i]==null?'':proz(m[i]/b-1)}`;
+  duell($('haupt'),T,null,m.map(x=>x==null?null:100*(x/b-1)),null,punkt)}
+const punkteL=l=>l.map(([a,b])=>b?`<dt>${a}</dt><dd>${b}</dd>`:'').join('');
+const zeile=(x,i)=>{const v=x.seit_kauf??aend(kursV(x.kuerzel)),G=ki()?.wert;return `<details class="pos" data-i="${i}"><summary><span><b>${esc(x.name)}</b><small>${esc(BRANCHE[x.branche]||x.branche||'')}</small></span><svg class="c fein" data-w="${esc(x.kuerzel)}" aria-hidden="true"></svg><span><b class="zahl">${x.wert==null?(v==null?'':proz(v)):eur(x.wert)}</b><small class="zahl ${x.wert==null?'':ton(v)}">${x.wert==null?'6 Monate':proz(v)}</small></span></summary><div class="innen"><svg class="c gr" role="img" aria-label="Kurs von ${esc(x.name)} mit der Erwartung der KI"></svg><dl>${punkteL([['Gekauft',x.gekauft?tag(x.gekauft):''],['Anteil',x.wert&&G?z(100*x.wert/G,0)+' %':''],['Erwartet',x.ausblick?`${proz(x.ausblick[0]/100,0)} in drei Monaten, im guten Fall ${proz(x.ausblick[1]/100,0)}, im schlechten ${proz(x.ausblick[2]/100,0)}`:''],['Grund',esc(x.kaufgrund)],['Auslöser',esc(x.ausloeser)],['Falsch, wenn',esc(x.widerlegt_wenn)]])}</dl></div></details>`};
+let POS=[];
+function depot(){
+  const d=ki(),q=reihen(),n=d?Object.keys(d.verlauf).length:0;
+  document.querySelectorAll('#c_wahl button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.t==raum);b.hidden=!d||+b.dataset.t>=n});$('c_wahl').hidden=n<=21;$('c_regel').hidden=!regel();$('c_regel').setAttribute('aria-pressed',mitRegel);$('c_text').hidden=!mitRegel||!d;
+  $('d_mehr').hidden=!d;oben();
+  const e=(D.entscheidungen||[]).find(x=>/^ki_2000?$/.test(x.depot));
+  POS=d?d.bestand:(e?.orders||[]).filter(o=>o[0]=='kaufen').map(o=>({kuerzel:o[1],name:o[2],kaufgrund:o[3],widerlegt_wenn:o[4],branche:o[5],ausloeser:o[6],ausblick:o[7]}));
+  $('p_titel').textContent=d?'Positionen':D.probe?'Wahl in der Generalprobe':'Geplante Käufe';
+  const offen=new Set([...document.querySelectorAll('.pos[open]')].map(x=>x.dataset.k));
+  $('d_werte').innerHTML=POS.map(zeile).join('')+(d&&d.kasse>=.5?`<div class="pos"><p style="display:flex;justify-content:space-between;padding:14px 0"><b>Kasse</b><b class="zahl">${eur(d.kasse)}</b></p></div>`:'')||'<p class="leise">Gerade liegt alles in der Kasse.</p>';
+  document.querySelectorAll('details.pos').forEach((s,i)=>{s.dataset.k=POS[i].kuerzel;s.addEventListener('toggle',()=>s.open&&s.querySelector('.gr')&&position(s.querySelector('.gr'),POS[i]));if(offen.has(s.dataset.k))s.open=true});
+  if(!d){const K=(a,b,c)=>[a,b,c];werte('d_zahlen',[D.probe||!e?K('Erste Runde',START?kurzT(START):'Samstag','ab 6:17 Uhr'):K('Erste Käufe',START?kurzT(new Date(Date.parse(START)+1728e5).toISOString()):'Montag','ab 15:30 Uhr'),K('Plätze im Depot','5','höchstens'),K('Gebühr je Order','1 €','plus Spanne'),K('Bewertete Aktien',z(Object.values(D.verteilung||{}).reduce((a,b)=>a+b,0),0),D.probe?'in der Probe':'in der letzten Runde')]);zeichne();return}
+  const w=q.t.map(k=>q.V[k]),m=q.t.map(k=>q.M[k]),ta=x=>x.slice(1).map((y,i)=>y/x[i]-1),a=ta(w),b=ta(m),di=a.map((x,i)=>x-(b[i]??0)),T=q.t.slice(1),best=a.indexOf(Math.max(...a)),sch=a.indexOf(Math.min(...a)),tief=x=>{let h=-1e9;return x.map(y=>{h=Math.max(h,y);return 100*(y/h-1)})},A=tief(w),B=tief(m.map((y,i)=>y??m[i-1])),k=d.kennzahlen||{},mk=d.msci_kennzahlen||{},f=(x,g)=>x==null?'\u2013':g(x);
+  werte('d_zahlen',[['Letzter Börsentag',proz(a.at(-1)),`Markt ${proz(b.at(-1)||0)}`,ton(a.at(-1))],['Bester Tag',proz(a[best]),kurzT(T[best]),ton(a[best])],['Schwächster Tag',proz(a[sch]),kurzT(T[sch]),ton(a[sch])],['Tage vor dem Markt',`${di.filter(x=>x>0).length} von ${di.length}`,z(100*di.filter(x=>x>0).length/di.length,0)+' %'],['Größter Rückgang',proz(Math.min(...A)/100),`Markt ${proz(Math.min(...B)/100)}`],['Ertrag je Risiko',f(k.sharpe,x=>z(x,1)),mk.sharpe==null?'folgt nach vier Wochen':`Markt ${z(mk.sharpe,1)}`],['Treffer bei Verkäufen',f(k.trefferquote,x=>z(100*x,0)+' %'),k.trades?`${k.trades} ${k.trades==1?'Verkauf':'Verkäufe'}`:'noch kein Verkauf'],['Gebühren',eur(d.gebuehren),`${d.orders} Orders`]]);
+  ZEICHEN={tage:()=>saeulen($('d_tage'),di.slice(-60).map((x,i,l)=>({v:100*x,f:x>=0?'ki':'markt',t:`${tag(T.slice(-60)[i])}: KI ${proz(a.slice(-60)[i])}, Markt ${proz(b.slice(-60)[i]||0)}`})),{tage:T.slice(-60)}),tief:()=>linien($('d_tief'),q.t,[{v:B,f:'markt',n:'Markt'},{v:A,f:'ki',n:'KI'}])};
+  const g=d.bestand.filter(x=>x.seit_kauf!=null).map(x=>[esc(x.name),x.wert-x.wert/(1+x.seit_kauf)]),rest=d.wert-d.start-g.reduce((s,x)=>s+x[1],0),l=[...g.sort((x,y)=>y[1]-x[1]),['Verkauft und Gebühren',rest]];
+  balken('d_quelle',[...l.map(([n,v])=>[n,v,mitV(v,2,'€'),v>=0?'gut':'schlecht'])]);zeichne()}
+let ZEICHEN={};
+const zeichne=()=>{document.querySelectorAll('#s-depot .fein').forEach(fein);if(ki())Object.values(ZEICHEN).forEach(f=>f());document.querySelectorAll('.pos[open]').forEach(s=>s.querySelector('.gr')&&position(s.querySelector('.gr'),POS[s.dataset.i]))};
+
+/* ---------- Trades ---------- */
+let ktag=null;
+function trades(){
+  const d=ki(),e=(D.entscheidungen||[]).filter(x=>x.depot=='ki_2000'),tr=d?.trades||[],le=D.lehren||[],k=d?.kennzahlen||{},f=(x,g)=>x==null?'\u2013':g(x);
+  werte('h_zahlen',[['Käufe',z(tr.filter(x=>x.art=='Kauf').length,0),d?'seit dem Start':'Start am '+kurzT(START||'')],['Verkäufe',z(tr.filter(x=>x.art!='Kauf').length,0),f(k.haltedauer_tage,x=>`im Mittel nach ${z(x,0)} Tagen`).replace('\u2013','')],['Gewinn je Treffer',f(k.gewinn_im_mittel,x=>mitV(x,2,'€')),f(k.trefferquote,x=>`in ${z(100*x,0)} % der Fälle`).replace('\u2013',''),ton(k.gewinn_im_mittel)],['Verlust je Fehler',f(k.verlust_im_mittel,x=>mitV(x,2,'€')),'',ton(k.verlust_im_mittel)]]);
+  balken('h_ergebnis',le.slice(0,12).map(l=>[esc(l.name),l.ertrag,mitV(l.ertrag,1,'%'),l.ertrag>=0?'gut':'schlecht',`Verkauft am ${tag(l.verkauft)}. Gelernt: ${esc(l.lehre)}`]),'Noch nichts verkauft.');
+  const K=D.kontrollen||[];const mon={};[...K].reverse().forEach(x=>(mon[x.tag.slice(0,7)]??=[]).push(x));$('h_tage').innerHTML=Object.entries(mon).map(([m,l])=>`<div class="monat"><span>${new Date(m+'-15').toLocaleDateString('de-DE',{month:'long'})}</span><div class="tage">${l.map(x=>`<button type="button" class="${x.folge?'tat':''}" data-k="${x.tag}" aria-pressed="${x.tag==ktag}" aria-label="${tag(x.tag)}${x.folge?', genauer geprüft':', ruhig'}">${Number(x.tag.slice(8))}</button>`).join('')}</div></div>`).join('')||'<p class="leise">Die erste Kontrolle folgt nach dem ersten Börsentag.</p>';
+  const x=K.find(y=>y.tag==ktag);$('h_tag').innerHTML=x?`<h3>${tag(x.tag)}: ${x.folge?'genauer geprüft':'nichts zu tun'}</h3><p class="klein" style="margin-top:4px">${esc(x.text)}</p>${x.positionen.map(p=>`<p class="klein" style="margin-top:10px"><b>${esc(p.name)}</b><br><span class="leise">${esc(p.neues)}</span>${p.grund?` ${esc(p.grund)}`:''}</p>`).join('')}`:K.length?`<p class="leise klein">Zuletzt am ${tag(K[0].tag)}: ${K[0].folge?'genauer geprüft':'nichts zu tun'}.</p>`:'';
+  const betrag=(x,o)=>{const y=tr.findLast(y=>y.kuerzel==o[1]&&(y.art=='Kauf')==(o[0]=='kaufen')&&y.fuer==x.wirksam_nach);return y?eur(y.betrag):''};
+  const aus=(D.ausfaelle||[]).map(a=>({datum:new Date(Date.parse(a.stichtag)+864e5).toISOString().slice(0,10),h:`<span>Runde ausgefallen</span><span></span>`,i:`<p>${esc(a.grund)}. In dieser Woche gab es keine neue Auswahl.</p>`,r:1}));
+  const mel=(d?.meldungen||[]).map(([t,m])=>({datum:String(t),h:'<span>Hinweis des Programms</span><span></span>',i:`<p>${esc(m)}</p>`,r:1}));
+  const ent=e.map(x=>{const ka=x.orders.filter(o=>o[0]=='kaufen'),ve=x.orders.filter(o=>o[0]!='kaufen'),fehlt=x.orders.filter(o=>!betrag(x,o)),lauft=fehlt.length&&!D.probe&&!(D.stand>(x.wirksam_nach||x.tag)),nn=l=>l.map(o=>esc(o[2])).join(', ');
+    const was=!x.orders.length?(x.abgelehnt?.length?'Tausch verworfen':'Nichts geändert'):ve.length&&ka.length?`<b>${nn(ve)}</b><span class="pfeil" aria-label="getauscht gegen">→</span><b>${nn(ka)}</b>`:ka.length?`<b>${ka.length>2?ka.length+' Käufe':nn(ka)}</b>`:`<b>${nn(ve)}</b>`;
+    const st=!x.orders.length?'':D.probe?'Probe':lauft?'geplant':fehlt.length==x.orders.length?'entfallen':fehlt.length?'teilweise':ve.length&&ka.length?'getauscht':ka.length?'gekauft':'verkauft';
+    return{datum:x.datum||x.tag,r:!x.orders.length,h:`<span>${was}</span><span class="leise klein">${st}</span>`,i:`${x.orders.length?`<ul class="orders">${[...ve,...ka].map(o=>`<li><span>${o[0]=='kaufen'?'Kauf':'Verkauf'}</span><b>${esc(o[2])}</b><span class="zahl">${betrag(x,o)||(lauft||D.probe?'':'entfallen')}</span></li>`).join('')}</ul>`:''}${x.anlass=='Wochenrunde'?'':`<p class="leise klein">Anlass: ${esc(String(x.anlass).replace(/^Sonderkontrolle\. /,''))}</p>`}<p>${esc(x.text)}</p>${(x.abgelehnt||[]).map(([,n,g])=>`<p class="leise klein">Nicht erlaubt: ${esc(n)}. ${esc(g[0].toUpperCase()+g.slice(1))}.</p>`).join('')}`}});
+  $('h_liste').innerHTML=[...ent,...aus,...mel].sort((a,b)=>b.datum.localeCompare(a.datum)).map(x=>`<details class="ent${x.r?' ruhig':''}"><summary><span class="zahl">${kurzT(x.datum)}</span>${x.h}</summary><div class="innen">${x.i}</div></details>`).join('')||'<p class="leise">Die erste Entscheidung fällt am Samstag.</p>'}
+$('h_tage').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ktag=ktag==b.dataset.k?null:b.dataset.k;trades()}});
+
+/* ---------- Markt ---------- */
+function markt(){
+  const L=D.marktlage||{},W=L.msci_world||{},ph=String(L.phase||'').split(', '),gr=x=>x?x[0].toUpperCase()+x.slice(1):'\u2013';
+  werte('m_zahlen',[['Trend',esc(gr(ph[0])),W.abstand_200_tage==null?'':`${proz(W.abstand_200_tage)} zum 200-Tage-Schnitt`],['Schwankung',esc(gr(ph[1])),W.schwankung_20_tage==null?'':`${z(100*W.schwankung_20_tage,0)} % im Jahr`],['Aktien im Aufwärtstrend',L.anteil_aktien_ueber_200_tage==null?'\u2013':z(100*L.anteil_aktien_ueber_200_tage,0)+' %','über ihrem 200-Tage-Schnitt'],['MSCI World',W['1_monat']==null?'\u2013':proz(W['1_monat']),'im letzten Monat',ton(W['1_monat'])]]);
+  const M=[['URTH','MSCI World'],['QQQ','Nasdaq 100'],['GLD','Gold'],['BTC/USD','Bitcoin'],['USO','Öl'],['TLT','Anleihen']].filter(([w])=>kursV(w)),mt=(D.kurse?.tage||[])[Math.min(...M.map(([w])=>kursV(w).findLastIndex(x=>x!=null)))];
+  $('m_text').textContent=mt&&mt<D.kurse.tage.at(-1)?`Außer dem MSCI World auf dem Stand vom ${tag(mt)}`:'';$('m_text').hidden=!$('m_text').textContent;
+  $('m_liste').innerHTML=M.map(([w,n])=>{const a=aend(kursV(w));return `<li><span>${n}</span><svg class="c fein" data-w="${esc(w)}" data-f="${w=='URTH'?'markt':'text'}" aria-hidden="true"></svg><span class="zahl ${ton(a)}">${proz(a)}</span></li>`}).join('');
+  document.querySelectorAll('#m_wahl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b==zweig));
+  balken('m_branchen',Object.entries(L[zweig]||{}).sort((a,b)=>b[1]-a[1]).map(([n,v])=>[esc(BRANCHE[n]||n),v,proz(v),v>=0?'gut':'schlecht']),'Folgt mit der ersten Runde.');
+  const P=new Set((ki()?.bestand||POS).map(x=>x.kuerzel));balken('m_rang',(D.rangliste||[]).slice(0,10).map(x=>[esc(x.name),Math.max(0,+x.urteil),mitV(x.urteil,0,''),P.has(x.wert)?'ki':'leise']),'Folgt mit der ersten Runde.');
+  const H=D.verteilung||{},hk=Object.keys(H).map(Number);if(hk.length){const a=Math.min(...hk),l=Array.from({length:Math.max(...hk)-a+1},(_,i)=>i+a);saeulen($('m_noten'),l.map(k=>({v:+H[k]||0,f:'ki',t:`Note ${k}: ${+H[k]||0} Aktien`,u:l.length>14&&k%2?null:(k>0?'+':'')+String(k).replace('-','\u2212')})),{null0:false,unten:true})}
+  document.querySelectorAll('#s-markt .fein').forEach(fein)}
+$('m_wahl').addEventListener('click',e=>{const b=e.target.closest('button');if(b){zweig=b.dataset.b;markt()}});
 
 /* ---------- Test ---------- */
-const zeichen=a=>a==null?'<svg viewBox="0 0 24 24" role="img" aria-label="offen"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#4A4C53" stroke-width="2"/></svg>':a?'<svg viewBox="0 0 24 24" role="img" aria-label="erfüllt"><circle cx="12" cy="12" r="11" fill="#3DDC84"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24" role="img" aria-label="nicht erfüllt"><circle cx="12" cy="12" r="11" fill="#FF9F43"/><path d="M12 6.5v7M12 17.4v.1" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const zeichen=a=>a==null?'<svg viewBox="0 0 24 24" role="img" aria-label="offen"><circle cx="12" cy="12" r="10" style="fill:none;stroke:var(--leise);stroke-width:2"/></svg>':a?'<svg viewBox="0 0 24 24" role="img" aria-label="gerade erfüllt"><circle cx="12" cy="12" r="11" style="fill:var(--gut)"/><path d="M7 12.5l3.4 3.4L17 9" style="fill:none;stroke:var(--grund);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/></svg>':'<svg viewBox="0 0 24 24" role="img" aria-label="gerade nicht erfüllt"><circle cx="12" cy="12" r="11" style="fill:var(--warn)"/><path d="M12 6.5v7M12 17.4v.1" style="fill:none;stroke:var(--grund);stroke-width:2.4;stroke-linecap:round"/></svg>';
 const std=(l,m)=>l.map(h=>String(h).padStart(2,'0')+':'+m),NACHT=std([0,2,4,5,6,7,8,9],'43'),PLAN={0:std([7,9,11,13,15,17,19,21,23],'17'),1:std([6,7,8,9,10,11,12,13],'17'),2:NACHT,3:NACHT,4:NACHT,5:NACHT,6:[...NACHT,...std([...Array(18).keys()].map(x=>x+6),'17')].sort()},TAGE=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const berlin=d=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).map(x=>[x.type,x.value]));return{tag:`${p.year}-${p.month}-${p.day}`,zeit:`${p.hour}:${p.minute}`}};
 const wann=t=>{const b=berlin(new Date(t)),h=berlin(new Date()).tag;return `${b.tag==h?'heute':tag(b.tag)}, ${b.zeit} Uhr`};
 function naechster(){const j=berlin(new Date());for(let i=0;i<40;i++){const d=new Date(Date.parse(j.tag+'T12:00:00Z')+i*864e5),t=d.toISOString().slice(0,10);if(START&&t<START)continue;const u=PLAN[d.getUTCDay()].find(x=>(i||x>j.zeit)&&(t!=START||x>='06:17'));if(u)return `${i?TAGE[d.getUTCDay()]+', '+tag(t):'heute'}, ${u} Uhr`}return ''}
-const stand=r=>r.status=='in_progress'?['var(--akzent)','läuft gerade']:r.status!='completed'?['var(--spur)','wartet bei GitHub']:r.conclusion=='success'?['var(--gut)','fertig']:r.conclusion=='cancelled'?['var(--spur)','abgebrochen']:['var(--schlecht)','Fehler'];
+const stand=r=>r.status=='in_progress'?['var(--ki)','läuft gerade']:r.status!='completed'?['var(--leise)','wartet bei GitHub']:r.conclusion=='success'?['var(--gut)','fertig']:r.conclusion=='cancelled'?['var(--leise)','abgebrochen']:['var(--schlecht)','Fehler'];
 function test(){
-  const d=ki(),r=regel(),k=D.koennen||{wochen:0},w=k.wochen,ziel=w<=26?26:52,a=d?.kennzahlen,m=d?.msci_kennzahlen,s=a?.sharpe!=null&&m?.sharpe!=null;
-  const p=[['Besser als der MSCI World','Nach allen Gebühren',d?d.rendite>d.msci:null,d?proz(d.rendite-d.msci).replace('%','Pkt.'):''],['Besser als eine einfache Regel ohne KI','Die stärksten Aktien des letzten Jahres kaufen und ein Jahr halten',d&&r?d.rendite>r.rendite:null,d&&r?proz(d.rendite-r.rendite).replace('%','Pkt.'):''],['Nicht nur durch mehr Risiko','Mehr Ertrag je Schwankung als der MSCI World',s?a.sharpe>m.sharpe:null,s?`${z(a.sharpe,1)} zu ${z(m.sharpe,1)}`:''],['Kein Zufall',w>=4?`Reines Glück wäre in ${z(100*k.irrtum,1)} % der Fälle so gut. Erlaubt sind höchstens 2,5 %.`:'Reines Glück dürfte höchstens in 2,5 % der Fälle so gut sein',w>=4?k.irrtum<=.025:null,'']],P=Object.values(D.pruefungen||{}).at(-1),ok=P&&P.vor_msci&&P.vor_regel&&P.nicht_nur_risiko&&P.kein_zufall;
-  $('t_heute').textContent=P?'Stand heute. Für die Prüfung zählen die Werte vom Prüftag.':'';
-  $('t_titel').textContent=ok?'Prüfung bestanden':P?'Bisher nicht bewiesen':'Noch zu früh';
-  $('t_satz').textContent=P?`Geprüft am ${tag(P.stand)} nach ${P.wochen} Wochen: ${[P.vor_msci,P.vor_regel,P.nicht_nur_risiko,P.kein_zufall].filter(Boolean).length} von 4 Bedingungen erfüllt. ${ok?(D.fehlerfrei>=8?'Die letzten acht Wochen liefen ohne Ausfall. Du kannst':`Es fehlen noch ${8-(D.fehlerfrei||0)} Wochen ohne Ausfall, erst dann kannst du`)+' über echtes Geld nachdenken. Es ist ein guter Hinweis, aber kein Gewinnversprechen.':P.termin==26?'Die nächste Prüfung folgt nach 52 Wochen.':'Es gibt keinen Beleg für Können.'}`:w<26?`${w} von 26 Wochen ${w==1?'ist':'sind'} gemessen. Bis dahin kann alles Glück oder Pech sein.`:`${w} Wochen sind gemessen. Geprüft wird nach 26 und nach 52 Wochen.`;
-  $('t_fort').style.setProperty('--w',Math.min(100,100*w/ziel)+'%');
-  $('t_pruef').innerHTML=p.map(x=>`<li>${zeichen(x[2])}<div><b>${x[0]}</b><p class="leise klein">${x[1]}</p></div><b>${x[3]}</b></li>`).join('');
-  const t=Object.entries(D.treffer||{}).slice(-26),g=Math.max(.1,...t.map(x=>Math.abs(x[1])));
-  $('t_wochentext').textContent=t.length?'Jeder Balken ist eine Woche. Nach oben heißt: Die Aktien, die die KI gut fand, liefen danach auch besser.':'Nach der ersten vollen Woche siehst du hier, ob die Aktien, die die KI gut fand, auch besser liefen.';
-  $('wochen').hidden=!t.length;$('wochen').innerHTML=t.map(([,v])=>`<div><i class="${v>0?'gut':''}" style="${v>0?'bottom':'top'}:50%;height:${Math.max(1,48*Math.abs(v)/g)}%"></i></div>`).join('');
-  const f=(x,g)=>x==null?'zu früh':g(x);$('t_mehr').hidden=!d;
-  $('t_zahlen').innerHTML=['','KI-Depot','MSCI World',...[['Größter Rückgang',f(a?.rueckgang,proz),f(m?.rueckgang,proz)],['Ertrag je Schwankung (Sharpe)',f(a?.sharpe,x=>z(x,1)),f(m?.sharpe,x=>z(x,1))],['Rendite vor Gebühren',f(a?.rendite_vor_gebuehren,proz),''],['Gebühren',d?eur(d.gebuehren):'0,00 €',''],['Orders',d?z(d.orders,0):'0',''],['Trefferquote der Trades',f(a?.trefferquote,x=>z(100*x,0)+' %'),''],['Gewinn je Treffer',f(a?.gewinn_im_mittel,eur),''],['Verlust je Fehler',f(a?.verlust_im_mittel,eur),''],['Haltedauer',f(a?.haltedauer_tage,x=>z(x,0)+' Tage'),'']].flat()].map(x=>`<span>${x}</span>`).join('');
-  const Z=D.zufall;$('t_zufall').textContent=Z?`Besser als ${z(100*Z.schlechter,0)} % von ${z(Z.anzahl,0)} Zufallsdepots, die an denselben Tagen ausgeloste Aktien handelten. Im Mittel kamen sie auf ${proz(Z.mittel)}.`:'';
-  const B=D.bilanz||{},pkt=x=>proz(x).replace('%','Pkt.'),zeile=(k,n,g=pkt)=>B[k]?`<li><span>${n}</span><span>${g(B[k].mittel)}</span><span class="leise klein">${z(B[k].anzahl,0)} ${B[k].anzahl==1?'Fall':'Fälle'}</span></li>`:'';
-  $('t_bilanz_text').textContent=Object.keys(B).length?'Jeweils drei Monate nach der Entscheidung, beim Tausch nach Kosten. Über null heißt: Die Entscheidung war besser als die Alternative.':'Jede Entscheidung wird nach drei Monaten abgerechnet. Die ersten Ergebnisse gibt es im April 2027.';
-  $('t_bilanz').innerHTML=zeile('tausch','Neuer Wert gegen verkauften')+zeile('auswahl','Gekaufte gegen übrige Kandidaten')+zeile('gegenpruefung','Geprüfte gegen durchgefallene')+zeile('urteil_gegen_momentum','Urteil der KI gegen starken Kurs')+zeile('erwartet','Vorhergesagt im Mittel',proz)+zeile('eingetreten','Eingetreten im Mittel',proz)+zeile('in_der_spanne','In der genannten Spanne (Ziel 80 %)',x=>z(100*x,0)+' %');
+  const d=ki(),r=regel(),k=D.koennen||{wochen:0},w=k.wochen,a=d?.kennzahlen,m=d?.msci_kennzahlen,s=a?.sharpe!=null&&m?.sharpe!=null,pkt=x=>mitV(100*x,1,'Pkt.');
+  const p=[['Besser als der MSCI World','Nach allen Gebühren.',d?d.rendite>d.msci:null,d?pkt(d.rendite-d.msci):''],['Besser als eine Regel ohne KI','Die Regel kauft die stärksten Aktien des letzten Jahres und hält sie ein Jahr.',d&&r?d.rendite>r.rendite:null,d&&r?pkt(d.rendite-r.rendite):''],['Nicht nur durch mehr Risiko','Die KI muss je Schwankung mehr Ertrag bringen als der MSCI World.',s?a.sharpe>m.sharpe:null,s?`${z(a.sharpe,1)} zu ${z(m.sharpe,1)}`:''],['Kein Zufall',w>=4?`Reines Glück wäre in ${z(100*k.irrtum,1)} % der Fälle so gut. Erlaubt sind höchstens 2,5 %.`:'Reines Glück dürfte höchstens in 2,5 % der Fälle so gut sein. Gemessen wird das ab der vierten Woche.',w>=4?k.irrtum<=.025:null,w>=4?z(100*k.irrtum,1)+' %':'']],P=Object.values(D.pruefungen||{}).at(-1),ok=P&&P.vor_msci&&P.vor_regel&&P.nicht_nur_risiko&&P.kein_zufall;
+  $('t_heute').textContent=P?'Stand heute. Für die Prüfung zählen die Werte vom Prüftag.':'';$('t_heute').hidden=!P;
+  $('t_titel').textContent=ok?'Prüfung bestanden':P?'Bisher nicht bewiesen':'Können oder Glück?';
+  $('t_satz').textContent=P?`Geprüft am ${tag(P.stand)} nach ${P.wochen} Wochen: ${[P.vor_msci,P.vor_regel,P.nicht_nur_risiko,P.kein_zufall].filter(Boolean).length} von 4 Bedingungen erfüllt. ${ok?(D.fehlerfrei>=8?'Die letzten acht Wochen liefen ohne Ausfall. Du kannst':`Es fehlen noch ${8-(D.fehlerfrei||0)} Wochen ohne Ausfall, erst dann kannst du`)+' über echtes Geld nachdenken. Es ist ein guter Hinweis, aber kein Gewinnversprechen.':P.termin==26?'Die nächste Prüfung folgt nach 52 Wochen.':'Es gibt keinen Beleg für Können.'}`:`${w} von 26 Wochen ${w==1?'ist':'sind'} gemessen. Vorher lässt sich das nicht sagen.`;
+  $('t_fort').style.setProperty('--w',Math.min(100,100*w/52)+'%');
+  $('t_pruef').innerHTML=p.map(x=>`<details class="prf"><summary>${zeichen(x[2])}<b>${x[0]}</b><span class="zahl">${x[3]}</span></summary><p>${x[1]}</p></details>`).join('');
+  const t=Object.entries(D.treffer||{}).slice(-52);$('t_wochentext').textContent=t.length?'':'Die erste Messung gibt es nach der ersten vollen Woche.';$('t_wochentext').hidden=!!t.length;$('t_wochen').style.display=t.length?'':'none';
+  if(t.length)saeulen($('t_wochen'),t.map(([g,v])=>({v,f:v>=0?'ki':'markt',t:`${tag(g)}: ${z(v,2)}`})),{einheit:y=>z(y,1),tage:t.map(x=>x[0])});
+  const Z=D.zufall;$('t_zufall').innerHTML=Z?`Besser als <b>${z(100*Z.schlechter,0)} %</b> der Zufallsdepots`:'<span class="leise">Der erste Vergleich folgt nach der zweiten Runde.</span>';$('t_los').style.display=Z?.saeulen?'':'none';
+  if(Z?.saeulen)flaeche($('t_los'),(W,H)=>{const n=Z.saeulen.length,b=W/n,mx=Math.max(...Z.saeulen),X=v=>(v-Z.von)/(Z.bis-Z.von||1)*W,x=X(Z.eigen),li=x>W-70;return Z.saeulen.map((c,i)=>`<rect x="${i*b+1}" y="${H-22-(H-48)*c/mx}" width="${Math.max(1,b-2)}" height="${(H-48)*c/mx}" rx="2" style="fill:var(--leise);opacity:.45"/><rect x="${i*b}" y="0" width="${b}" height="${H}" style="fill:transparent" data-t="Um ${proz(Z.von+(i+.5)*(Z.bis-Z.von)/n)}: ${c} ${c==1?'Depot':'Depots'}"/>`).join('')+`<line x1="${x}" x2="${x}" y1="14" y2="${H-22}" style="stroke:var(--ki);stroke-width:2.5"/><text class="r" x="${x+(li?-7:7)}" y="16" text-anchor="${li?'end':'start'}" style="fill:var(--text);font-weight:600">KI ${proz(Z.eigen)}</text><text x="0" y="${H-4}">${proz(Z.von)}</text><text x="${W}" y="${H-4}" text-anchor="end">${proz(Z.bis)}</text>`});
+  const B=D.bilanz||{},ze=(k,n,g=pkt)=>B[k]?`<li><span>${n}</span><b class="zahl">${g(B[k].mittel)}</b><span class="leise klein">${z(B[k].anzahl,0)} ${B[k].anzahl==1?'Fall':'Fälle'}</span></li>`:'';
+  $('t_bilanz_text').hidden=!!Object.keys(B).length;$('t_bilanz_text').textContent='Die ersten Ergebnisse gibt es im April 2027.';
+  $('t_bilanz').innerHTML=ze('tausch','Neuer Wert gegen verkauften')+ze('auswahl','Gekaufte gegen übrige Kandidaten')+ze('gegenpruefung','Geprüfte gegen durchgefallene')+ze('urteil_gegen_momentum','KI-Note gegen starken Kurs')+ze('erwartet','Vorhergesagt im Mittel',proz)+ze('eingetreten','Eingetreten im Mittel',proz)+ze('in_der_spanne','In der genannten Spanne, Ziel 80 %',x=>z(100*x,0)+' %');
   const l=LAEUFE?.[0],ruht=START&&berlin(new Date()).tag<START;
-  if(l){const[c,n]=stand(l);$('t_lauf').innerHTML=`<span class="punkt" style="--f:${c}">Letzter Lauf ${wann(l.run_started_at||l.created_at)}: ${n}</span><br><span class="leise">${ruht?'Die erste Runde startet frühestens am':'Nächster Lauf frühestens'} ${naechster()}</span>${D.fehlerfrei?`<br><span class="leise">${D.fehlerfrei} ${D.fehlerfrei==1?'Woche':'Wochen'} am Stück ohne Ausfall</span>`:''}`}else $('t_lauf').textContent='Der Stand der Läufe ist gerade nicht abrufbar.';
-  const mo=berlin(new Date()).tag.slice(0,7),alle=Object.values(D.kosten||{}).reduce((a,x)=>a+x,0);$('t_geld').textContent=`KI-Kosten im ${new Date(mo+'-15').toLocaleDateString('de-DE',{month:'long'})}: ${z(D.kosten?.[mo]||0)} $ von höchstens ${GRENZE} $. Sie gehen vom API-Guthaben ab. Probeläufe zählen nicht mit.${d&&D.dollar_je_euro&&alle?` Seit dem Start sind es ${z(alle)} $. Zieht man sie ab, blieben vom Depot ${eur(d.wert-alle/D.dollar_je_euro)}.`:''}`;
+  if(l){const[c,n]=stand(l);$('t_lauf').innerHTML=`<span class="punkt" style="--f:${c}">Letzter Lauf ${wann(l.run_started_at||l.created_at)}: ${n}</span><br><span class="leise klein">${ruht?'Erste Runde frühestens':'Nächster Lauf frühestens'} ${naechster()}${D.fehlerfrei?`<br>${D.fehlerfrei} ${D.fehlerfrei==1?'Woche':'Wochen'} am Stück ohne Ausfall`:''}</span>`}else $('t_lauf').textContent='Der Stand der Läufe ist gerade nicht abrufbar.';
+  const mo=berlin(new Date()).tag.slice(0,7),jetzt=D.kosten?.[mo]||0,alle=Object.values(D.kosten||{}).reduce((a,x)=>a+x,0);$('t_geld').innerHTML=`<b>${z(jetzt)} $</b> im ${new Date(mo+'-15').toLocaleDateString('de-DE',{month:'long'})} von höchstens ${GRENZE} $`;$('t_geldbalken').style.setProperty('--w',Math.min(100,100*jetzt/GRENZE)+'%');
+  $('t_netto').textContent=d&&D.dollar_je_euro&&alle?`Seit dem Start ${z(alle)} $. Abgezogen blieben vom Depot ${eur(d.wert-alle/D.dollar_je_euro)}.`:'';
   $('t_laeufe').innerHTML=(LAEUFE||[]).slice(0,10).map(r=>{const[c,n]=stand(r);return `<li><span>${esc(/^KI-Musterdepot/.test(r.display_title)?'Test':r.display_title)}</span><span class="punkt" style="--f:${c}">${n}</span><span class="leise klein">${wann(r.run_started_at||r.created_at)}</span></li>`}).join('')}
 
 /* ---------- Seiten und Daten ---------- */
-const SEITEN={depot,verlauf,test};
+const SEITEN={depot,trades,markt,test};
 function gehe(){if(!schl)return;if(location.hash!='#test'&&!$('t_code').hidden)qrWeg();const h=SEITEN[location.hash.slice(1)]?location.hash.slice(1):'depot';
   Object.keys(SEITEN).forEach(s=>{$('s-'+s).hidden=s!=h});document.querySelectorAll('#leiste a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(D)SEITEN[h]()}
 addEventListener('hashchange',()=>{gehe();scrollTo(0,0)});
 async function hole(pfad,art){const r=await fetch(API+pfad,{cache:'no-store',signal:AbortSignal.timeout?.(2e4),headers:{Authorization:'Bearer '+schl,Accept:art?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
   if(!r.ok)throw Object.assign(new Error('GitHub antwortet mit '+r.status),{status:r.status});return art=='text'?r.text():r.json()}
 const datei=(p,art='json')=>hole('/contents/'+p,art).catch(e=>{if(e.status==404)return null;throw e});
-function verbinden(m){Object.keys(SEITEN).forEach(s=>{$('s-'+s).hidden=true});$('s-verbinden').hidden=false;$('leiste').hidden=true;$('v_meld').textContent=m||'';$('k_links').textContent='KI-Musterdepot';$('k_rechts').textContent='Simulation';
+function verbinden(m){Object.keys(SEITEN).forEach(s=>{$('s-'+s).hidden=true});$('s-verbinden').hidden=false;$('leiste').hidden=true;$('warnung').hidden=true;$('v_meld').textContent=m||'';$('k_rechts').textContent='Simulation';
   const j=new Date(),n=`KI-Depot ${/iPhone|iPad/.test(navigator.userAgent)?'iPhone':/Mac/.test(navigator.userAgent)?'Mac':'App'} ${j.getDate()}.${j.getMonth()+1}. ${j.getHours()}-${String(j.getMinutes()).padStart(2,'0')}`; // jeder Zugang braucht bei GitHub einen eigenen Namen
   $('v_link').href='https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({name:n,description:'Nur lesen',target_name:'nnkk14',expires_in:'365',contents:'read',actions:'read'})}
 let ZULETZT='';
-function zeigen(d,still){const j=JSON.stringify([d,LAEUFE,offline]);if(still&&j==ZULETZT)return;ZULETZT=j;D=d;$('k_links').textContent=d.probe?'Generalprobe':`Stand ${tag(d.stand)}${offline?', offline':''}`;$('k_rechts').textContent='Simulation';gehe()}
+function zeigen(d,still){const j=JSON.stringify([d,LAEUFE,offline]);if(still&&j==ZULETZT)return;ZULETZT=j;D=d;$('k_rechts').textContent=d.probe?'Simulation, Generalprobe':`Simulation, ${offline?'offline, ':''}Stand ${kurzT(d.stand)}`;const w=alt();$('warnung').innerHTML=w;$('warnung').hidden=!w;gehe()}
 const neu=()=>{lager.setz('schluessel',schl);navigator.storage?.persist?.().catch(()=>{});return laden()},falsch=()=>{if(!lager.lies('daten'))lager.setz('schluessel',null);schl=null}; // ein Zugang, der schon einmal ging, bleibt gespeichert
 async function laden(still){
   if(!schl)return verbinden();
@@ -296,7 +379,7 @@ async function laden(still){
   }catch(f){
     if(f.status==401){falsch();return verbinden('Der Zugang ist abgelaufen oder falsch. Hole dir einen neuen.')}
     let a=null;try{a=JSON.parse(lager.lies('daten'))}catch{}
-    if(a?.e){offline=true;START=a.START;zeigen(a.e,still)}else if(!still)$('satz').textContent=f.status==403?'GitHub lässt gerade keine weiteren Abfragen zu. Versuche es in einer Stunde noch einmal.':'Keine Verbindung zu GitHub. Prüfe dein Internet und öffne die App neu.'}}
+    if(a?.e){offline=true;START=a.START;zeigen(a.e,still)}else if(!still){$('warnung').hidden=false;$('warnung').textContent=f.status==403?'GitHub lässt gerade keine weiteren Abfragen zu. Versuche es in einer Stunde noch einmal.':'Keine Verbindung zu GitHub. Prüfe dein Internet und öffne die App neu.'}}}
 $('v_form').addEventListener('submit',e=>{e.preventDefault();schl=$('v_schl').value.trim();$('v_schl').value='';if(schl){$('v_meld').textContent='Einen Moment.';neu()}});
 // Zweites Gerät verbinden: Der Zugang geht nur über den Bildschirm von Gerät zu Gerät, nie über eine Adresse oder einen Server
 const VOR='kidepot:',skript=n=>window[n=='qr.js'?'qrcode':'jsQR']?Promise.resolve():new Promise((ja,nein)=>{const e=document.createElement('script');e.src=n;e.onload=ja;e.onerror=nein;document.head.append(e)});
@@ -317,14 +400,18 @@ $('q_foto').addEventListener('change',async e=>{const d=e.target.files[0];e.targ
   try{await skript('scan.js');const b=await createImageBitmap(d),t=lesen(b,b.width,b.height);t?nimm(t):$('q_meld').textContent=t===''?'Das ist ein anderer QR-Code.':'Auf dem Foto ist kein QR-Code zu erkennen. Geh näher heran.'}catch{$('q_meld').textContent='Das Foto lässt sich nicht öffnen.'}});
 $('t_kopie').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(schl);$('t_meld').textContent='Kopiert. Öffne die App auf dem anderen Gerät und füge ihn dort ein.'}catch{$('t_meld').textContent='Das Kopieren hat dieser Browser nicht erlaubt.'}});
 $('t_trennen').addEventListener('click',()=>{qrWeg();['schluessel','daten'].forEach(k=>lager.setz(k,null));schl=null;D=null;verbinden('Du bist auf diesem Gerät abgemeldet.')});
-const laenge=()=>{const d=ki(),n=d?Object.keys(d.verlauf).length+1:D?.kurse?.tage.length||0;return raum?Math.min(n,raum+1):n};
-const fahr=e=>{const n=laenge()-1;if(n<1)return;const r=$('verlauf').getBoundingClientRect();punkt=Math.max(0,Math.min(n,Math.round((e.clientX-r.left)/r.width*n)));hauptchart()};
-$('verlauf').addEventListener('pointermove',fahr);$('verlauf').addEventListener('pointerdown',fahr);$('verlauf').addEventListener('pointerleave',()=>{punkt=null;hauptchart()});
-$('hg').addEventListener('click',()=>{const o=$('s-depot').classList.toggle('offen');$('hg').setAttribute('aria-expanded',o);$('hg').textContent=o?'Hintergrund ausblenden':'Hintergrund anzeigen';if(D)depot()});
+const fahr=e=>{const n=(ki()?reihen().t.length:D?.kurse?.tage.length||0)-1;if(n<1)return;const r=$('haupt').getBoundingClientRect();punkt=Math.max(0,Math.min(n,Math.round((e.clientX-r.left)/(r.width-52)*n)));oben()};
+$('haupt').addEventListener('pointermove',fahr);$('haupt').addEventListener('pointerdown',fahr);for(const a of ['pointerleave','pointercancel'])$('haupt').addEventListener(a,()=>{if(punkt!=null){punkt=null;oben()}});
 $('c_wahl').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D){raum=+b.dataset.t;punkt=null;depot()}});
-let breite=0;new ResizeObserver(()=>{const w=$('verlauf').clientWidth;if(D&&w&&w!=breite){breite=w;hauptchart();kleine()}}).observe($('verlauf'));
+$('c_regel').addEventListener('click',()=>{mitRegel=!mitRegel;depot()});
+document.addEventListener('click',e=>{const b=e.target.closest('.i');if(!b)return;const p=b.closest('.feld').querySelector('.erkl');p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)});
+document.querySelectorAll('.i').forEach(b=>{b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Erklärung zu '+b.parentNode.firstChild.textContent)});
+const tipp=document.createElement('div');tipp.id='tipp';tipp.hidden=true;document.body.append(tipp);
+const zeig=e=>{const s=e.target.dataset?.t;tipp.hidden=!s||e.target.tagName!='rect';if(tipp.hidden)return;tipp.textContent=s;const w=tipp.offsetWidth,h=tipp.offsetHeight;tipp.style.transform=`translate(${Math.max(8,Math.min(innerWidth-w-8,e.clientX-w/2))}px,${Math.max(8,e.clientY-h-16)}px)`};
+document.addEventListener('pointermove',zeig);document.addEventListener('pointerdown',zeig);document.addEventListener('scroll',()=>tipp.hidden=true,{passive:true});document.addEventListener('pointerleave',()=>tipp.hidden=true);
+let breite=0;new ResizeObserver(()=>{const w=$('seite').clientWidth;if(D&&w!=breite){breite=w;gehe()}}).observe($('seite'));
 // Neue Fassung der App: lädt sich von selbst neu, aber nicht mitten im Verbinden und je Fassung höchstens alle zehn Minuten
-const neuer=async()=>{if(document.hidden||strom||!$('t_code').hidden||$('v_schl').value)return;try{const v=(await(await fetch('fassung.txt',{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v=='2f1e958132')return;const[a,z]=(lager.lies('neu')||'').split(' ');if(a==v&&Date.now()-z<6e5)return;lager.setz('neu',v+' '+Date.now());location.reload()}catch{}};
+const neuer=async()=>{if(document.hidden||strom||!$('t_code').hidden||$('v_schl').value)return;try{const v=(await(await fetch('fassung.txt',{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v=='bd4aa0588c')return;const[a,z]=(lager.lies('neu')||'').split(' ');if(a==v&&Date.now()-z<6e5)return;lager.setz('neu',v+' '+Date.now());location.reload()}catch{}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;neuer();if(schl&&Date.now()-FRISCH>6e4)laden(true)});
 setInterval(()=>{neuer();if(!document.hidden&&schl)laden(true)},3e5);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
